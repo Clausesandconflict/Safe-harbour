@@ -1,39 +1,36 @@
 {
   "lastUpdated": "2026-12-28",
-  "source": "Congress.gov / Federal Register / Official Agency Notices",
   "items": [
     {
-      "id": "congress-bills-feed",
-      "title": "Federal Congressional Bills — Status & Introduced Legislation",
-      "status": "Introduced / Pending Bill",
+      "title": "Federal Legislation & Bill Tracking (Congress.gov)",
+      "status": "Legislation Tracker",
       "date": "2026-12-28",
       "sourceName": "Congress.gov",
-      "summary": "Tracks bills introduced or updated in Congress that may affect immigration, courts, housing, or civil programs.",
-      "whoAffected": "Individuals and families following pending federal legislation or committee hearings.",
-      "effectiveInfo": "Proposed bills are not law unless passed by both chambers and enacted; check individual bill status on Congress.gov.",
+      "summary": "Track newly introduced bills, committee hearings, chamber votes, and enacted laws across the U.S. Congress.",
+      "whoAffected": "Residents, workers, tenants, and families affected by federal statutory changes.",
+      "effectiveInfo": "A bill only takes effect if passed by Congress and signed into law (or enacted over a veto) with a specified effective date.",
       "url": "https://www.congress.gov/"
     },
     {
-      "id": "federal-register-rules",
-      "title": "Federal Register — Proposed & Final Agency Regulations",
+      "title": "Federal Agency Proposed & Final Rules",
       "status": "Proposed / Final Rule",
       "date": "2026-12-28",
-      "sourceName": "Federal Register",
-      "summary": "Publishes official notices of proposed rules (open for public comment) and final rules issued by federal agencies.",
-      "whoAffected": "Applicants, petitioners, tenants, workers, and legal service providers affected by agency rules.",
-      "effectiveInfo": "Proposed rules include public comment deadlines; final rules list a specific effective date in the notice.",
+      "sourceName": "FederalRegister.gov",
+      "summary": "Review proposed agency regulations open for public comment alongside final rules published in the Federal Register.",
+      "whoAffected": "Individuals and organizations interacting with federal benefits, housing, labor, or administrative rules.",
+      "effectiveInfo": "Proposed rules are not yet binding; final rules list a specific effective date after publication.",
       "url": "https://www.federalregister.gov/"
     },
     {
-      "id": "uscis-policy-guidance",
-      "title": "USCIS Policy Manuals, Form Editions & Alerts",
-      "status": "Agency Policy Notice",
+      "title": "Immigration Policy & USCIS Alerts",
+      "status": "Policy Announcement",
       "date": "2026-12-28",
-      "sourceName": "U.S. Citizenship and Immigration Services",
-      "summary": "Posts official updates on filing guidance, form edition dates, fee schedules, and temporary designations.",
-      "whoAffected": "People submitting applications or petitions with USCIS or tracking form instructions.",
-      "effectiveInfo": "Check each alert for immediate or scheduled effective dates and grace periods.",
-      "url": "https://www.uscis.gov/newsroom/alerts"
+      "sourceName": "USCIS",
+      "summary": "Check official filing alerts, form updates, policy memoranda, and processing guidance directly from U.S. Citizenship and Immigration Services.",
+      "whoAffected": "Applicants, petitioners, and families following immigration forms, deadlines, or policy guidance.",
+      "effectiveInfo": "Effective dates vary by announcement—verify current instructions before filing or responding to notices.",
+      "url": "https://www.uscis.gov/"
     }
   ]
-} 
+}
+ 

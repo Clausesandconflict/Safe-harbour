@@ -1,95 +1,41 @@
-name: Daily Congress Policy Update
+name: Daily SafeHarbor Feed Check
 
 on:
   schedule:
-    - cron: "0 13 * * *"
-  workflow_dispatch: {}
+    - cron: "0 12 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-policies:
+  update-feeds:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch recent bills from Congress.gov API v3
-        env:
-          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+      - name: Validate and stamp JSON feeds
         run: |
-          python3 - <<'EOF'
-          import json, os, urllib.request, urllib.parse
-          from datetime import datetime, timezone
+          node -e '
+            const fs = require("fs");
+            const today = new Date().toISOString().slice(0, 10);
+            for (const file of ["legalaid.json", "policies.json"]) {
+              if (!fs.existsSync(file)) continue;
+              const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+              if (!Array.isArray(parsed.items)) throw new Error(`${file} items must be an array`);
+              parsed.lastUpdated = today;
+              fs.writeFileSync(file, JSON.stringify(parsed, null, 2) + "\n");
+            }
+          '
 
-          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-          api_key = os.environ.get("CONGRESS_API_KEY", "").strip()
-
-          try:
-              with open("policies.json", "r", encoding="utf-8") as f:
-                  current = json.load(f)
-          except Exception:
-              current = {"lastUpdated": today, "source": "Congress.gov API v3", "items": []}
-
-          existing_items = current.get("items", [])
-          fetched_items = []
-
-          if api_key:
-              params = urllib.parse.urlencode({
-                  "api_key": api_key,
-                  "format": "json",
-                  "limit": 25,
-                  "sort": "updateDate+desc"
-              })
-              url = f"https://api.congress.gov/v3/bill?{params}"
-              try:
-                  req = urllib.request.Request(url, headers={"User-Agent": "SafeHarbor-PWA"})
-                  with urllib.request.urlopen(req, timeout=20) as resp:
-                      payload = json.loads(resp.read().decode("utf-8"))
-
-                  keywords = (
-                      "immigrat", "asylum", "visa", "border",
-                      "refugee", "citizenship", "alien", "naturalization"
-                  )
-                  for bill in payload.get("bills", []):
-                      title = bill.get("title") or "Untitled Bill"
-                      latest_action = (bill.get("latestAction") or {}).get("text") or ""
-                      text_blob = f"{title} {latest_action}".lower()
-                      if any(word in text_blob for word in keywords):
-                          bill_num = f"{bill.get('type', '')} {bill.get('number', '')}".strip()
-                          fetched_items.append({
-                              "id": f"{bill.get('congress', '')}-{bill.get('type', '')}-{bill.get('number', '')}".strip("-"),
-                              "title": f"{bill_num} — {title}".strip(" —"),
-                              "category": "Federal Bills",
-                              "date": bill.get("updateDate") or today,
-                              "summary": latest_action or "Updated bill record from Congress.gov.",
-                              "url": bill.get("url") or "https://www.congress.gov/"
-                          })
-              except Exception as err:
-                  print("Congress API warning:", err)
-
-          items_to_save = fetched_items if fetched_items else existing_items
-
-          updated_doc = {
-              "lastUpdated": today,
-              "source": "Congress.gov API v3",
-              "items": items_to_save
-          }
-
-          with open("policies.json", "w", encoding="utf-8") as f:
-              json.dump(updated_doc, f, indent=2)
-              f.write("\n")
-          EOF
-
-      - name: Commit and push updated policies.json
+      - name: Commit changes if feeds updated
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add policies.json
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Daily Congress.gov policy update"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add legalaid.json policies.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(feeds): update lastUpdated timestamp"
             git push
           fi
+ 
