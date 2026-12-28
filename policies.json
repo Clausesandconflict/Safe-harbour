@@ -1,0 +1,14 @@
+{
+  "lastUpdated": "2026-12-28",
+  "source": "Congress.gov API v3 / Official U.S. Government Sources",
+  "items": [
+    {
+      "id": "hr-5517",
+      "title": "H.R. 5517 — Sample Tracked Immigration Bill",
+      "category": "Legislation",
+      "date": "2026-12-28",
+      "summary": "Placeholder entry. Once the daily GitHub Action runs, this file is automatically replaced with the latest bills from Congress.gov.",
+      "url": "https://www.congress.gov/"
+    }
+  ]
+}
