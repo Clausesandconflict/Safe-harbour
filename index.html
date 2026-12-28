@@ -3,271 +3,534 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeHarbor — Encrypted Document Vault & Legal Resources</title>
+  <title>SafeHarbor — Encrypted Vaults, Pro Bono Aid & Policy Tracker</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="theme-color" content="#ec4899" />
   <style>
     :root {
-      --primary: #1e3a5f;
-      --primary-light: #2b5486;
-      --accent: #0f766e;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --danger: #b91c1c;
+      --pink: #ec4899;
+      --pink-soft: #fdf2f8;
+      --pink-border: #fbcfe8;
+      --sky: #0284c7;
+      --sky-soft: #f0f9ff;
+      --sky-border: #bae6fd;
+      --lavender: #8b5cf6;
+      --bg-grad: linear-gradient(145deg, #fff1f7 0%, #f5f9ff 48%, #eef7ff 100%);
+      --header-grad: linear-gradient(115deg, #f472b6 0%, #ec4899 35%, #38bdf8 78%, #0284c7 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #e11d48;
+      --shadow: 0 12px 28px -8px rgba(236, 72, 153, 0.12), 0 6px 14px -6px rgba(2, 132, 199, 0.12);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      min-height: 100vh;
     }
+
     header {
-      background: var(--primary);
+      background: var(--header-grad);
       color: #fff;
-      padding: 1rem 1.25rem;
+      padding: 1.6rem 1.25rem 2.3rem;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.18);
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.9rem;
     }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    }
+
     header h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      font-weight: 800;
     }
+
     header p {
-      margin: 0.15rem 0 0;
-      font-size: 0.85rem;
-      opacity: 0.9;
+      margin: 0.2rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.96;
     }
-    .lang-btn {
-      background: rgba(255,255,255,0.18);
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.24);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      padding: 0.45rem 0.85rem;
-      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.36);
+      transform: translateY(-1px);
+    }
+
     .container {
-      max-width: 900px;
-      margin: 1rem auto;
-      padding: 0 1rem 2.5rem;
+      max-width: 960px;
+      margin: -1.15rem auto 0;
+      padding: 0 1rem 3rem;
     }
+
     .disclaimer {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      color: #92400e;
+      padding: 0.8rem 1.1rem;
+      border-radius: 16px;
+      font-size: 0.86rem;
+      margin-bottom: 1.15rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
     }
+
     nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    nav button {
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--pink-border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    nav button:hover {
+      transform: translateY(-2px);
+    }
+
+    nav button.active {
+      background: linear-gradient(120deg, #ec4899 0%, #38bdf8 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid #f1f5f9;
+      border-radius: 22px;
+      padding: 1.45rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: #0f172a;
+    }
+
+    .hidden { display: none !important; }
+
+    .vault-selector-row {
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
       margin-bottom: 1rem;
     }
-    nav button {
-      flex: 1 1 140px;
-      padding: 0.7rem 0.9rem;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 8px;
-      font-weight: 600;
+
+    .vault-chip {
+      border: 1.5px solid var(--sky-border);
+      background: var(--sky-soft);
+      color: #0369a1;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    nav button.active {
-      background: var(--primary);
+
+    .vault-chip.active {
+      background: linear-gradient(120deg, #f472b6 0%, #0ea5e9 100%);
       color: #fff;
-      border-color: var(--primary);
+      border-color: transparent;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
+
+    .new-vault-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       margin-bottom: 1rem;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      padding: 0.75rem;
+      border-radius: 16px;
+      background: var(--pink-soft);
+      border: 1px dashed #f9a8d4;
     }
-    .hidden { display: none !important; }
+
+    .new-vault-bar input {
+      flex: 1 1 200px;
+      margin-bottom: 0 !important;
+    }
+
     label {
       display: block;
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.88rem;
       margin-bottom: 0.35rem;
+      color: #334155;
     }
-    input[type="password"], input[type="text"], textarea {
+
+    input[type="password"],
+    input[type="text"],
+    select,
+    textarea {
       width: 100%;
-      padding: 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.95rem;
-      margin-bottom: 0.85rem;
+      padding: 0.72rem 0.9rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      margin-bottom: 0.9rem;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    textarea { min-height: 90px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #ec4899;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.16);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
     .btn {
-      background: var(--primary);
+      background: linear-gradient(120deg, #ec4899 0%, #38bdf8 100%);
       color: #fff;
       border: none;
-      padding: 0.65rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
+      padding: 0.68rem 1.15rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      margin-right: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-right: 0.45rem;
+      margin-bottom: 0.45rem;
+      box-shadow: 0 6px 14px rgba(56, 189, 248, 0.22);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .btn.secondary { background: var(--accent); }
-    .btn.danger { background: var(--danger); }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .btn.sky {
+      background: linear-gradient(120deg, #0284c7 0%, #38bdf8 100%);
+    }
+
+    .btn.danger {
+      background: linear-gradient(120deg, #fb7185 0%, #e11d48 100%);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      box-shadow: none;
+    }
+
     .btn.outline {
-      background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--primary);
+      background: #fff;
+      color: #db2777;
+      border: 1.5px solid #f9a8d4;
+      box-shadow: none;
     }
+
     .status {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-top: 0.25rem;
+      margin-top: 0.2rem;
     }
-    .item {
-      border-top: 1px solid var(--border);
-      padding-top: 0.85rem;
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .filter-row input, .filter-row select {
+      margin-bottom: 0;
+    }
+
+    .note-card, .resource-card {
+      background: #ffffff;
+      border: 1.5px solid #f1f5f9;
+      border-left: 5px solid #ec4899;
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
       margin-top: 0.85rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
-    .item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+
+    .resource-card.aid {
+      border-left-color: #0284c7;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+    }
+
+    .resource-card.policy {
+      border-left-color: #ec4899;
+      background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+    }
+
     .badge {
       display: inline-block;
-      background: #e2e8f0;
-      color: #1e293b;
-      padding: 0.15rem 0.5rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
       font-size: 0.75rem;
-      font-weight: 600;
-      margin-right: 0.4rem;
+      font-weight: 700;
+      margin: 0.15rem 0.35rem 0.15rem 0;
     }
-    a { color: var(--primary-light); }
+
+    .badge.pink {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    a {
+      color: #0284c7;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .security-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #fce7f3;
+      color: #be185d;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>SafeHarbor</h1>
-      <p id="subtitle">Private on-device document vault &amp; immigration resource directory</p>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🗽</div>
+        <div>
+          <h1>SafeHarbor</h1>
+          <p id="subtitle">Private local vaults, pro bono directories &amp; daily policy updates</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="pill-btn" id="refreshDataBtn" type="button">↻ Sync Daily Data</button>
+        <button class="pill-btn" id="langToggle" type="button">Español</button>
+      </div>
     </div>
-    <button class="lang-btn" id="langToggle" type="button">Español</button>
   </header>
 
   <main class="container">
     <div class="disclaimer" id="disclaimerText">
-      <strong>Information only — not legal advice.</strong> SafeHarbor is an educational tool and encrypted local vault. Data stored in the vault stays encrypted on this device and is never sent to any server.
+      <strong>Information only — not legal advice.</strong> SafeHarbor is an educational tool and local encrypted vault. Vault entries stay encrypted on your device using AES-GCM 256-bit and are never sent to a server.
     </div>
 
     <nav>
-      <button type="button" class="active" data-tab="vault" id="tabVaultBtn">Encrypted Vault</button>
-      <button type="button" data-tab="legalaid" id="tabAidBtn">Pro Bono Legal Aid</button>
-      <button type="button" data-tab="policies" id="tabPolicyBtn">Policy Updates</button>
+      <button type="button" class="active" data-tab="vault" id="tabVaultBtn">💗 My Vaults</button>
+      <button type="button" data-tab="legalaid" id="tabAidBtn">🩵 Pro Bono Legal Aid</button>
+      <button type="button" data-tab="policies" id="tabPolicyBtn">✨ Bills &amp; Policy Updates</button>
     </nav>
 
-    <!-- VAULT TAB -->
+    <!-- VAULTS TAB -->
     <section id="tab-vault">
-      <div class="card" id="lockScreen">
-        <h2 id="unlockTitle" style="margin-top:0;">Unlock Local Vault</h2>
-        <p class="status" id="unlockDesc">
-          Enter a passphrase to encrypt or unlock notes on this device (AES-GCM 256-bit via PBKDF2). If you forget your passphrase, your encrypted data cannot be recovered.
-        </p>
-        <label for="passphraseInput" id="passLabel">Vault Passphrase</label>
-        <input type="password" id="passphraseInput" placeholder="Enter passphrase..." />
-        <button class="btn" id="unlockBtn" type="button">Unlock / Create Vault</button>
-        <p class="status" id="vaultStatus"></p>
-      </div>
+      <div class="card">
+        <div class="security-pill">🔐 Multiple Local Vaults • PBKDF2 + AES-GCM 256-bit</div>
+        <h2 id="vaultsHeading">Choose or Create a Vault</h2>
+        <div class="vault-selector-row" id="vaultChips"></div>
 
-      <div class="card hidden" id="unlockedScreen">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-          <h2 id="myVaultTitle" style="margin:0;">My Encrypted Notes</h2>
-          <button class="btn outline" id="lockBtn" type="button">Lock Vault</button>
+        <div class="new-vault-bar">
+          <input type="text" id="newVaultName" placeholder="New vault name (e.g., Family, Work, Court)..." />
+          <button class="btn sky" id="addVaultBtn" type="button" style="margin-bottom:0;">+ Add Vault</button>
         </div>
-        <div class="item">
-          <label for="noteTitle" id="noteTitleLabel">Document / Note Title</label>
-          <input type="text" id="noteTitle" placeholder="e.g., Case Number, Attorney Contact" />
-          <label for="noteBody" id="noteBodyLabel">Private Details</label>
-          <textarea id="noteBody" placeholder="Write private details here..."></textarea>
-          <button class="btn secondary" id="saveNoteBtn" type="button">Encrypt &amp; Save Note</button>
+
+        <div id="lockScreen">
+          <p class="status" id="unlockDesc">
+            Enter a passphrase to unlock or initialize this vault on your device. Each vault can use its own passphrase or share one. If you forget a passphrase, that vault cannot be recovered.
+          </p>
+          <label for="passphraseInput" id="passLabel">Vault Passphrase</label>
+          <input type="password" id="passphraseInput" placeholder="Enter passphrase..." />
+          <button class="btn" id="unlockBtn" type="button">Unlock / Create Vault</button>
+          <p class="status" id="vaultStatus"></p>
         </div>
-        <div id="notesList" style="margin-top:1rem;"></div>
+
+        <div class="hidden" id="unlockedScreen">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 id="myVaultTitle" style="margin:0;">Unlocked Vault Notes</h3>
+            <div>
+              <button class="btn outline" id="lockBtn" type="button">Lock Vault</button>
+              <button class="btn danger" id="deleteVaultBtn" type="button">Remove Vault</button>
+            </div>
+          </div>
+          <div style="margin-top:1rem;">
+            <label for="noteTitle" id="noteTitleLabel">Document / Note Title</label>
+            <input type="text" id="noteTitle" placeholder="e.g., Passport Info, A-Number, Attorney Contact" />
+            <label for="noteBody" id="noteBodyLabel">Encrypted Details</label>
+            <textarea id="noteBody" placeholder="Write private details here..."></textarea>
+            <button class="btn" id="saveNoteBtn" type="button">Encrypt &amp; Save Entry</button>
+          </div>
+          <div id="notesList" style="margin-top:1rem;"></div>
+        </div>
       </div>
     </section>
 
-    <!-- LEGAL AID TAB -->
+    <!-- PRO BONO LEGAL AID TAB -->
     <section id="tab-legalaid" class="hidden">
       <div class="card">
-        <h2 id="aidTitle" style="margin-top:0;">Pro Bono Legal Aid Directory</h2>
-        <p class="status" id="aidUpdated"></p>
+        <h2 id="aidTitle">Pro Bono Legal Aid Directory</h2>
+        <p class="status" id="aidUpdated">Loading directory...</p>
+        <div class="filter-row">
+          <input type="text" id="aidSearch" placeholder="Search by organization, city, or service..." />
+          <select id="aidLocationFilter">
+            <option value="">All Locations</option>
+          </select>
+        </div>
         <div id="aidList">Loading...</div>
       </div>
     </section>
 
-    <!-- POLICIES TAB -->
+    <!-- POLICIES & BILLS TAB -->
     <section id="tab-policies" class="hidden">
       <div class="card">
-        <h2 id="policyTitle" style="margin-top:0;">Immigration Policy &amp; Legislative Updates</h2>
-        <p class="status" id="policyUpdated"></p>
+        <h2 id="policyTitle">Immigration Bills &amp; Policy Updates</h2>
+        <p class="status" id="policyUpdated">Loading policy updates...</p>
+        <div class="filter-row">
+          <input type="text" id="policySearch" placeholder="Search bills, keywords, or summaries..." />
+          <select id="policyCategoryFilter">
+            <option value="">All Categories</option>
+          </select>
+        </div>
         <div id="policyList">Loading...</div>
       </div>
     </section>
+
+    <footer id="footerText">
+      SafeHarbor • Encrypted locally on your device • Updated daily via GitHub Actions
+    </footer>
   </main>
 
   <script>
-    const STORAGE_KEY = "safeharbor_encrypted_vault_v1";
+    const VAULT_INDEX_KEY = "safeharbor_vault_names_v1";
+    const DEFAULT_VAULTS = ["Identity & Docs", "Legal & Court", "Emergency Contacts"];
+
+    let vaultNames = [];
+    let activeVaultName = "";
     let vaultKey = null;
     let vaultSalt = null;
     let vaultNotes = [];
     let currentLang = "en";
 
+    let aidItems = [];
+    let policyItems = [];
+
     const i18n = {
       en: {
         langBtn: "Español",
-        subtitle: "Private on-device document vault & immigration resource directory",
-        disclaimer: "<strong>Information only — not legal advice.</strong> SafeHarbor is an educational tool and encrypted local vault. Data stored in the vault stays encrypted on this device and is never sent to any server.",
-        tabVault: "Encrypted Vault",
-        tabAid: "Pro Bono Legal Aid",
-        tabPolicy: "Policy Updates",
-        unlockTitle: "Unlock Local Vault",
-        unlockDesc: "Enter a passphrase to encrypt or unlock notes on this device (AES-GCM 256-bit via PBKDF2). If you forget your passphrase, your encrypted data cannot be recovered.",
+        subtitle: "Private local vaults, pro bono directories & daily policy updates",
+        disclaimer: "<strong>Information only — not legal advice.</strong> SafeHarbor is an educational tool and local encrypted vault. Vault entries stay encrypted on your device using AES-GCM 256-bit and are never sent to a server.",
+        tabVault: "💗 My Vaults",
+        tabAid: "🩵 Pro Bono Legal Aid",
+        tabPolicy: "✨ Bills & Policy Updates",
+        vaultsHeading: "Choose or Create a Vault",
+        unlockDesc: "Enter a passphrase to unlock or initialize this vault on your device. Each vault can use its own passphrase or share one. If you forget a passphrase, that vault cannot be recovered.",
         passLabel: "Vault Passphrase",
         unlockBtn: "Unlock / Create Vault",
-        myVaultTitle: "My Encrypted Notes",
         lockBtn: "Lock Vault",
         noteTitleLabel: "Document / Note Title",
-        noteBodyLabel: "Private Details",
-        saveNoteBtn: "Encrypt & Save Note",
+        noteBodyLabel: "Encrypted Details",
+        saveNoteBtn: "Encrypt & Save Entry",
         aidTitle: "Pro Bono Legal Aid Directory",
-        policyTitle: "Immigration Policy & Legislative Updates"
+        policyTitle: "Immigration Bills & Policy Updates",
+        footer: "SafeHarbor • Encrypted locally on your device • Updated daily via GitHub Actions"
       },
       es: {
         langBtn: "English",
-        subtitle: "Bóveda privada de documentos en tu dispositivo y directorio legal",
-        disclaimer: "<strong>Solo información — no es asesoría legal.</strong> SafeHarbor es una herramienta educativa y una bóveda cifrada local. Los datos permanecen cifrados en este dispositivo y nunca se envían a ningún servidor.",
-        tabVault: "Bóveda Cifrada",
-        tabAid: "Ayuda Legal Gratuita",
-        tabPolicy: "Cambios de Política",
-        unlockTitle: "Desbloquear Bóveda Local",
-        unlockDesc: "Ingresa una contraseña para cifrar o desbloquear notas en este dispositivo (AES-GCM 256-bit). Si olvidas la contraseña, no se podrán recuperar los datos.",
+        subtitle: "Bóvedas locales privadas, directorios legales y cambios diarios",
+        disclaimer: "<strong>Solo información — no es asesoría legal.</strong> SafeHarbor es una herramienta educativa y una bóveda cifrada local. Los datos permanecen cifrados en este dispositivo (AES-GCM 256-bit) y nunca se envían a un servidor.",
+        tabVault: "💗 Mis Bóvedas",
+        tabAid: "🩵 Ayuda Legal Pro Bono",
+        tabPolicy: "✨ Proyectos de Ley y Políticas",
+        vaultsHeading: "Elige o Crea una Bóveda",
+        unlockDesc: "Ingresa una contraseña para desbloquear o crear esta bóveda en tu dispositivo. Si olvidas la contraseña, no se podrá recuperar esa bóveda.",
         passLabel: "Contraseña de la Bóveda",
         unlockBtn: "Desbloquear / Crear Bóveda",
-        myVaultTitle: "Mis Notas Cifradas",
         lockBtn: "Bloquear Bóveda",
         noteTitleLabel: "Título del Documento / Nota",
-        noteBodyLabel: "Detalles Privados",
-        saveNoteBtn: "Cifrar y Guardar Nota",
+        noteBodyLabel: "Detalles Cifrados",
+        saveNoteBtn: "Cifrar y Guardar",
         aidTitle: "Directorio de Ayuda Legal Pro Bono",
-        policyTitle: "Actualizaciones Legislativas y de Políticas"
+        policyTitle: "Proyectos de Ley y Actualizaciones de Políticas",
+        footer: "SafeHarbor • Cifrado localmente en tu dispositivo • Actualización diaria"
       }
     };
 
@@ -279,17 +542,18 @@
       document.getElementById("tabVaultBtn").textContent = t.tabVault;
       document.getElementById("tabAidBtn").textContent = t.tabAid;
       document.getElementById("tabPolicyBtn").textContent = t.tabPolicy;
-      document.getElementById("unlockTitle").textContent = t.unlockTitle;
+      document.getElementById("vaultsHeading").textContent = t.vaultsHeading;
       document.getElementById("unlockDesc").textContent = t.unlockDesc;
       document.getElementById("passLabel").textContent = t.passLabel;
       document.getElementById("unlockBtn").textContent = t.unlockBtn;
-      document.getElementById("myVaultTitle").textContent = t.myVaultTitle;
       document.getElementById("lockBtn").textContent = t.lockBtn;
       document.getElementById("noteTitleLabel").textContent = t.noteTitleLabel;
       document.getElementById("noteBodyLabel").textContent = t.noteBodyLabel;
       document.getElementById("saveNoteBtn").textContent = t.saveNoteBtn;
       document.getElementById("aidTitle").textContent = t.aidTitle;
       document.getElementById("policyTitle").textContent = t.policyTitle;
+      document.getElementById("footerText").textContent = t.footer;
+      updateUnlockedTitle();
     }
 
     document.getElementById("langToggle").addEventListener("click", () => {
@@ -297,7 +561,7 @@
       applyLang();
     });
 
-    // Tab navigation
+    // Tabs
     document.querySelectorAll("nav button").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
@@ -307,6 +571,91 @@
           document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
         });
       });
+    });
+
+    // Vaults management
+    function storageKeyForVault(name) {
+      return "safeharbor_vault_data_" + encodeURIComponent(name);
+    }
+
+    function loadVaultList() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(VAULT_INDEX_KEY));
+        vaultNames = Array.isArray(saved) && saved.length ? saved : [...DEFAULT_VAULTS];
+      } catch {
+        vaultNames = [...DEFAULT_VAULTS];
+      }
+      if (!activeVaultName || !vaultNames.includes(activeVaultName)) {
+        activeVaultName = vaultNames[0];
+      }
+      renderVaultChips();
+    }
+
+    function saveVaultList() {
+      localStorage.setItem(VAULT_INDEX_KEY, JSON.stringify(vaultNames));
+    }
+
+    function lockCurrentVault() {
+      vaultKey = null;
+      vaultSalt = null;
+      vaultNotes = [];
+      document.getElementById("passphraseInput").value = "";
+      document.getElementById("vaultStatus").textContent = "";
+      document.getElementById("unlockedScreen").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+    }
+
+    function updateUnlockedTitle() {
+      const prefix = currentLang === "es" ? "Bóveda: " : "Vault: ";
+      document.getElementById("myVaultTitle").textContent = prefix + activeVaultName;
+    }
+
+    function renderVaultChips() {
+      const wrap = document.getElementById("vaultChips");
+      wrap.innerHTML = "";
+      vaultNames.forEach((name) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const exists = Boolean(localStorage.getItem(storageKeyForVault(name)));
+        btn.className = "vault-chip" + (name === activeVaultName ? " active" : "");
+        btn.textContent = (exists ? "🔒 " : "✨ ") + name;
+        btn.addEventListener("click", () => {
+          if (name !== activeVaultName) {
+            lockCurrentVault();
+            activeVaultName = name;
+            renderVaultChips();
+          }
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    document.getElementById("addVaultBtn").addEventListener("click", () => {
+      const input = document.getElementById("newVaultName");
+      const name = input.value.trim();
+      if (!name) return;
+      if (!vaultNames.includes(name)) {
+        vaultNames.push(name);
+        saveVaultList();
+      }
+      lockCurrentVault();
+      activeVaultName = name;
+      input.value = "";
+      renderVaultChips();
+    });
+
+    document.getElementById("deleteVaultBtn").addEventListener("click", () => {
+      if (vaultNames.length <= 1) {
+        document.getElementById("vaultStatus").textContent = "Keep at least one vault in your list.";
+        lockCurrentVault();
+        return;
+      }
+      localStorage.removeItem(storageKeyForVault(activeVaultName));
+      vaultNames = vaultNames.filter((n) => n !== activeVaultName);
+      saveVaultList();
+      lockCurrentVault();
+      activeVaultName = vaultNames[0];
+      renderVaultChips();
     });
 
     // Web Crypto helpers
@@ -338,28 +687,29 @@
       const cipher = await crypto.subtle.encrypt(
         { name: "AES-GCM", iv }, vaultKey, enc.encode(JSON.stringify(vaultNotes))
       );
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      localStorage.setItem(storageKeyForVault(activeVaultName), JSON.stringify({
         salt: toBase64(vaultSalt),
         iv: toBase64(iv),
         data: toBase64(cipher)
       }));
+      renderVaultChips();
     }
 
     function renderNotes() {
       const list = document.getElementById("notesList");
       if (!vaultNotes.length) {
-        list.innerHTML = "<p class='status'>No encrypted notes saved yet.</p>";
+        list.innerHTML = "<p class='status'>No encrypted entries in this vault yet.</p>";
         return;
       }
       list.innerHTML = "";
       vaultNotes.forEach((note, idx) => {
         const div = document.createElement("div");
-        div.className = "item";
-        const h = document.createElement("h3");
+        div.className = "note-card";
+        const h = document.createElement("h4");
         h.style.margin = "0 0 0.25rem";
         h.textContent = note.title;
         const p = document.createElement("p");
-        p.style.margin = "0 0 0.5rem";
+        p.style.margin = "0 0 0.65rem";
         p.style.whiteSpace = "pre-wrap";
         p.textContent = note.body;
         const del = document.createElement("button");
@@ -384,7 +734,8 @@
         return;
       }
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const keyStorage = storageKeyForVault(activeVaultName);
+        const saved = localStorage.getItem(keyStorage);
         if (saved) {
           const parsed = JSON.parse(saved);
           vaultSalt = fromBase64(parsed.salt);
@@ -402,26 +753,21 @@
           await saveEncryptedVault();
         }
         status.textContent = "";
+        updateUnlockedTitle();
         document.getElementById("lockScreen").classList.add("hidden");
         document.getElementById("unlockedScreen").classList.remove("hidden");
         renderNotes();
       } catch (e) {
-        status.textContent = "Incorrect passphrase. Please try again.";
+        status.textContent = "Incorrect passphrase for " + activeVaultName + ".";
       }
     });
 
-    document.getElementById("lockBtn").addEventListener("click", () => {
-      vaultKey = null;
-      vaultNotes = [];
-      document.getElementById("passphraseInput").value = "";
-      document.getElementById("unlockedScreen").classList.add("hidden");
-      document.getElementById("lockScreen").classList.remove("hidden");
-    });
+    document.getElementById("lockBtn").addEventListener("click", lockCurrentVault);
 
     document.getElementById("saveNoteBtn").addEventListener("click", async () => {
       const title = document.getElementById("noteTitle").value.trim();
       const body = document.getElementById("noteBody").value.trim();
-      if (!title || !body) return;
+      if (!title || !body || !vaultKey) return;
       vaultNotes.unshift({ title, body, created: new Date().toISOString() });
       await saveEncryptedVault();
       document.getElementById("noteTitle").value = "";
@@ -429,52 +775,100 @@
       renderNotes();
     });
 
-    // Load JSON data files
-    async function loadDirectory() {
+    // Pro Bono directory rendering & filtering
+    function renderAidDirectory() {
+      const q = document.getElementById("aidSearch").value.trim().toLowerCase();
+      const loc = document.getElementById("aidLocationFilter").value;
+      const filtered = aidItems.filter((item) => {
+        const matchesLoc = !loc || (item.location || "") === loc;
+        const text = `${item.name || ""} ${item.location || ""} ${(item.services || []).join(" ")}`.toLowerCase();
+        return matchesLoc && (!q || text.includes(q));
+      });
+
+      const container = document.getElementById("aidList");
+      if (!filtered.length) {
+        container.innerHTML = "<p class='status'>No matching legal aid organizations found.</p>";
+        return;
+      }
+      container.innerHTML = filtered.map((item) => `
+        <div class="resource-card aid">
+          <h3 style="margin:0 0 0.25rem;">${item.name}</h3>
+          <p class="status" style="margin:0 0 0.45rem;">📍 ${item.location || "Nationwide"} &bull; 📞 ${item.phone || "See website"}</p>
+          <div>${(item.services || []).map((s) => `<span class="badge">${s}</span>`).join("")}</div>
+          ${item.website ? `<p style="margin:0.55rem 0 0;"><a href="${item.website}" target="_blank" rel="noopener">Visit official directory / website &rarr;</a></p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    // Policies & Bills rendering & filtering
+    function renderPolicies() {
+      const q = document.getElementById("policySearch").value.trim().toLowerCase();
+      const cat = document.getElementById("policyCategoryFilter").value;
+      const filtered = policyItems.filter((item) => {
+        const matchesCat = !cat || (item.category || "") === cat;
+        const text = `${item.title || ""} ${item.summary || ""} ${item.category || ""}`.toLowerCase();
+        return matchesCat && (!q || text.includes(q));
+      });
+
+      const container = document.getElementById("policyList");
+      if (!filtered.length) {
+        container.innerHTML = "<p class='status'>No matching bills or policy updates found.</p>";
+        return;
+      }
+      container.innerHTML = filtered.map((item) => `
+        <div class="resource-card policy">
+          <span class="badge pink">${item.category || "Update"}</span>
+          <span class="status">${item.date || ""}</span>
+          <h3 style="margin:0.4rem 0 0.25rem;">${item.title}</h3>
+          <p style="margin:0 0 0.45rem;">${item.summary || ""}</p>
+          ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">Read official bill / notice &rarr;</a>` : ""}
+        </div>
+      `).join("");
+    }
+
+    async function loadDataFiles() {
+      const bust = "?v=" + Date.now();
       try {
-        const res = await fetch("./legalaid.json");
+        const res = await fetch("./legalaid.json" + bust);
         const data = await res.json();
+        aidItems = Array.isArray(data.items) ? data.items : [];
         document.getElementById("aidUpdated").textContent = "Last updated: " + (data.lastUpdated || "N/A");
-        const container = document.getElementById("aidList");
-        container.innerHTML = (data.items || []).map((item) => `
-          <div class="item">
-            <h3 style="margin:0 0 0.25rem;">${item.name}</h3>
-            <p class="status" style="margin:0 0 0.35rem;">${item.location || ""} &bull; Phone: ${item.phone || "See website"}</p>
-            <div>${(item.services || []).map((s) => `<span class="badge">${s}</span>`).join("")}</div>
-            ${item.website ? `<p style="margin:0.4rem 0 0;"><a href="${item.website}" target="_blank" rel="noopener">Visit official website &rarr;</a></p>` : ""}
-          </div>
-        `).join("") || "<p>No providers listed yet.</p>";
-      } catch (e) {
-        document.getElementById("aidList").innerHTML = "<p>Could not load legalaid.json.</p>";
+
+        const locSelect = document.getElementById("aidLocationFilter");
+        const locations = [...new Set(aidItems.map((i) => i.location).filter(Boolean))];
+        locSelect.innerHTML = '<option value="">All Locations</option>' + locations.map((l) => `<option value="${l}">${l}</option>`).join("");
+        renderAidDirectory();
+      } catch {
+        document.getElementById("aidList").innerHTML = "<p class='status'>Could not load legalaid.json.</p>";
+      }
+
+      try {
+        const res = await fetch("./policies.json" + bust);
+        const data = await res.json();
+        policyItems = Array.isArray(data.items) ? data.items : [];
+        document.getElementById("policyUpdated").textContent = "Last updated: " + (data.lastUpdated || "N/A");
+
+        const catSelect = document.getElementById("policyCategoryFilter");
+        const categories = [...new Set(policyItems.map((i) => i.category).filter(Boolean))];
+        catSelect.innerHTML = '<option value="">All Categories</option>' + categories.map((c) => `<option value="${c}">${c}</option>`).join("");
+        renderPolicies();
+      } catch {
+        document.getElementById("policyList").innerHTML = "<p class='status'>Could not load policies.json.</p>";
       }
     }
 
-    async function loadPolicies() {
-      try {
-        const res = await fetch("./policies.json");
-        const data = await res.json();
-        document.getElementById("policyUpdated").textContent = "Last updated: " + (data.lastUpdated || "N/A");
-        const container = document.getElementById("policyList");
-        container.innerHTML = (data.items || []).map((item) => `
-          <div class="item">
-            <span class="badge">${item.category || "Update"}</span>
-            <span class="status">${item.date || ""}</span>
-            <h3 style="margin:0.35rem 0 0.25rem;">${item.title}</h3>
-            <p style="margin:0 0 0.35rem;">${item.summary || ""}</p>
-            ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">Read official source &rarr;</a>` : ""}
-          </div>
-        `).join("") || "<p>No policy updates listed yet.</p>";
-      } catch (e) {
-        document.getElementById("policyList").innerHTML = "<p>Could not load policies.json.</p>";
-      }
-    }
+    document.getElementById("aidSearch").addEventListener("input", renderAidDirectory);
+    document.getElementById("aidLocationFilter").addEventListener("change", renderAidDirectory);
+    document.getElementById("policySearch").addEventListener("input", renderPolicies);
+    document.getElementById("policyCategoryFilter").addEventListener("change", renderPolicies);
+    document.getElementById("refreshDataBtn").addEventListener("click", loadDataFiles);
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    loadDirectory();
-    loadPolicies();
+    loadVaultList();
+    loadDataFiles();
   </script>
 </body>
 </html>

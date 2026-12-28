@@ -1,13 +1,34 @@
 {
   "lastUpdated": "2026-12-28",
-  "source": "Manual / Official Directories (DOJ EOIR)",
+  "source": "Official Legal Aid & Pro Bono Directories",
   "items": [
     {
       "name": "DOJ EOIR List of Pro Bono Legal Service Providers",
       "location": "Nationwide (Filter by State)",
-      "services": ["Pro Bono Directory", "Removal Defense"],
+      "services": ["Removal Defense", "Immigration Court", "Pro Bono"],
       "phone": "See website",
       "website": "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"
+    },
+    {
+      "name": "Legal Aid Society of New York — Immigration Law Unit",
+      "location": "New York, NY",
+      "services": ["Asylum", "Family Petitions", "T & U Visas", "DACA"],
+      "phone": "(212) 577-3300",
+      "website": "https://legalaidnyc.org/programs-projects/immigration-law-unit/"
+    },
+    {
+      "name": "New York Legal Assistance Group (NYLAG) — Immigrant Protection",
+      "location": "New York, NY",
+      "services": ["Legal Clinics", "Naturalization", "Deferred Action"],
+      "phone": "(212) 613-5000",
+      "website": "https://nylag.org/"
+    },
+    {
+      "name": "Immigration Advocates Network Legal Directory",
+      "location": "Nationwide (All States)",
+      "services": ["Nonprofit Legal Aid", "Know Your Rights", "State Search"],
+      "phone": "See website",
+      "website": "https://www.immigrationadvocates.org/nonprofit/legaldirectory/"
     }
   ]
 }

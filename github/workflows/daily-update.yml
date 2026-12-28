@@ -1,0 +1,87 @@
+name: Daily SafeHarbor Policy Update
+
+on:
+  schedule:
+    - cron: "0 13 * * *" # Runs daily at 13:00 UTC (7:00 AM CST / 8:00 AM EST)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update-policies:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest Congress immigration bills
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.parse
+          from datetime import datetime, timezone
+
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          api_key = os.environ.get("CONGRESS_API_KEY", "").strip()
+
+          items = []
+          if api_key:
+              query = urllib.parse.urlencode({
+                  "api_key": api_key,
+                  "format": "json",
+                  "limit": 10,
+                  "sort": "updateDate+desc"
+              })
+              url = f"https://api.congress.gov/v3/bill?{query}"
+              try:
+                  with urllib.request.urlopen(url, timeout=20) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                  keywords = ("immigrat", "asylum", "visa", "border", "refugee", "citizenship", "alien", "naturalization")
+                  for b in data.get("bills", []):
+                      title = b.get("title") or ""
+                      latest = (b.get("latestAction") or {}).get("text") or ""
+                      combined = f"{title} {latest}".lower()
+                      if any(k in combined for k in keywords):
+                          items.append({
+                              "id": f"{b.get('congress','')}-{b.get('type','')}-{b.get('number','')}",
+                              "title": f"{b.get('type','Bill')} {b.get('number','')} — {title}".strip(" —"),
+                              "category": "Federal Bills",
+                              "date": b.get("updateDate") or today,
+                              "summary": latest or "Recent bill update from Congress.gov.",
+                              "url": b.get("url") or "https://www.congress.gov/"
+                          })
+              except Exception as exc:
+                  print("API fetch warning:", exc)
+
+          if not items:
+              try:
+                  with open("policies.json", "r", encoding="utf-8") as f:
+                      existing = json.load(f)
+                  items = existing.get("items", [])
+              except Exception:
+                  items = []
+
+          output = {
+              "lastUpdated": today,
+              "source": "Congress.gov API v3 / GitHub Actions Daily Run",
+              "items": items
+          }
+
+          with open("policies.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, indent=2)
+              f.write("\n")
+          EOF
+
+      - name: Commit and push updated policies.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add policies.json
+          if git diff --staged --quiet; then
+            echo "No changes to policies.json"
+          else
+            git commit -m "Daily update for policies.json"
+            git push
+          fi 

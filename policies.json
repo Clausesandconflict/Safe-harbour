@@ -1,14 +1,30 @@
 {
   "lastUpdated": "2026-12-28",
-  "source": "Congress.gov API v3 / Official U.S. Government Sources",
+  "source": "Congress.gov / Federal Register / Official Notices",
   "items": [
     {
-      "id": "hr-5517",
-      "title": "H.R. 5517 — Sample Tracked Immigration Bill",
-      "category": "Legislation",
+      "id": "congress-search",
+      "title": "Tracked Federal Immigration Bills & Congressional Activity",
+      "category": "Federal Bills",
       "date": "2026-12-28",
-      "summary": "Placeholder entry. Once the daily GitHub Action runs, this file is automatically replaced with the latest bills from Congress.gov.",
+      "summary": "Daily workflow checks Congress.gov for recent immigration bills, status updates, and committee actions.",
       "url": "https://www.congress.gov/"
+    },
+    {
+      "id": "uscis-alerts",
+      "title": "USCIS Policy & Form Guidance Updates",
+      "category": "Agency Policy",
+      "date": "2026-12-28",
+      "summary": "Check official USCIS announcements for filing fee updates, form editions, and temporary protections.",
+      "url": "https://www.uscis.gov/newsroom/alerts"
+    },
+    {
+      "id": "federal-register-imm",
+      "title": "Federal Register — Immigration Rules & Notices",
+      "category": "Regulations",
+      "date": "2026-12-28",
+      "summary": "Official proposed rules, final rules, and public comment periods affecting immigration procedures.",
+      "url": "https://www.federalregister.gov/"
     }
   ]
 }
