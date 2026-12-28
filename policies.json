@@ -1,30 +1,39 @@
 {
   "lastUpdated": "2026-12-28",
-  "source": "Congress.gov / Federal Register / Official Notices",
+  "source": "Congress.gov / Federal Register / Official Agency Notices",
   "items": [
     {
-      "id": "congress-search",
-      "title": "Tracked Federal Immigration Bills & Congressional Activity",
-      "category": "Federal Bills",
+      "id": "congress-bills-feed",
+      "title": "Federal Congressional Bills — Status & Introduced Legislation",
+      "status": "Introduced / Pending Bill",
       "date": "2026-12-28",
-      "summary": "Daily workflow checks Congress.gov for recent immigration bills, status updates, and committee actions.",
+      "sourceName": "Congress.gov",
+      "summary": "Tracks bills introduced or updated in Congress that may affect immigration, courts, housing, or civil programs.",
+      "whoAffected": "Individuals and families following pending federal legislation or committee hearings.",
+      "effectiveInfo": "Proposed bills are not law unless passed by both chambers and enacted; check individual bill status on Congress.gov.",
       "url": "https://www.congress.gov/"
     },
     {
-      "id": "uscis-alerts",
-      "title": "USCIS Policy & Form Guidance Updates",
-      "category": "Agency Policy",
+      "id": "federal-register-rules",
+      "title": "Federal Register — Proposed & Final Agency Regulations",
+      "status": "Proposed / Final Rule",
       "date": "2026-12-28",
-      "summary": "Check official USCIS announcements for filing fee updates, form editions, and temporary protections.",
-      "url": "https://www.uscis.gov/newsroom/alerts"
+      "sourceName": "Federal Register",
+      "summary": "Publishes official notices of proposed rules (open for public comment) and final rules issued by federal agencies.",
+      "whoAffected": "Applicants, petitioners, tenants, workers, and legal service providers affected by agency rules.",
+      "effectiveInfo": "Proposed rules include public comment deadlines; final rules list a specific effective date in the notice.",
+      "url": "https://www.federalregister.gov/"
     },
     {
-      "id": "federal-register-imm",
-      "title": "Federal Register — Immigration Rules & Notices",
-      "category": "Regulations",
+      "id": "uscis-policy-guidance",
+      "title": "USCIS Policy Manuals, Form Editions & Alerts",
+      "status": "Agency Policy Notice",
       "date": "2026-12-28",
-      "summary": "Official proposed rules, final rules, and public comment periods affecting immigration procedures.",
-      "url": "https://www.federalregister.gov/"
+      "sourceName": "U.S. Citizenship and Immigration Services",
+      "summary": "Posts official updates on filing guidance, form edition dates, fee schedules, and temporary designations.",
+      "whoAffected": "People submitting applications or petitions with USCIS or tracking form instructions.",
+      "effectiveInfo": "Check each alert for immediate or scheduled effective dates and grace periods.",
+      "url": "https://www.uscis.gov/newsroom/alerts"
     }
   ]
-}
+} 
