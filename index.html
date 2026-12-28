@@ -8,22 +8,23 @@
   <meta name="theme-color" content="#38bdf8" />
   <style>
     :root {
-      --bg-page: #f8fafc;
-      --bg-grad: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 45%, #f1f5f9 100%);
-      --header-grad: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #0284c7 100%);
+      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 42%, #eef2f6 100%);
+      --header-grad: linear-gradient(135deg, #bae6fd 0%, #38bdf8 55%, #0284c7 100%);
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --sky-tint: #e0f2fe;
+      --sky-mid: #bae6fd;
       --sky-accent: #0284c7;
       --sky-dark: #0369a1;
-      --text: #1e293b;
-      --muted: #64748b;
+      --ice: #f0f9ff;
+      --text: #0f172a;
+      --muted: #475569;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --danger: #be123c;
-      --shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 13px;
       --radius-pill: 999px;
     }
 
@@ -39,17 +40,34 @@
       min-height: 100vh;
     }
 
+    /* Subtle decorative grid & soft sky dots without emojis */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(2, 132, 199, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+      z-index: 0;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
     header {
       background: var(--header-grad);
       color: #ffffff;
-      padding: 1.5rem 1.25rem 2.1rem;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 8px 20px -10px rgba(2, 132, 199, 0.35);
+      padding: 1.55rem 1.25rem 2.25rem;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 24px -12px rgba(2, 132, 199, 0.4);
+      overflow: hidden;
     }
 
     .header-inner {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -61,61 +79,84 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
       font-size: 1.05rem;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
+      font-size: 1.55rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     header p {
       margin: 0.15rem 0 0;
       font-size: 0.88rem;
-      opacity: 0.95;
+      opacity: 0.96;
     }
 
     .header-actions {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .pill-btn {
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       padding: 0.45rem 0.9rem;
       border-radius: var(--radius-pill);
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.84rem;
-      transition: background 0.15s ease;
+      font-size: 0.82rem;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .pill-btn:hover {
-      background: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0.42rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffffff;
     }
 
     .container {
-      max-width: 920px;
-      margin: -1.05rem auto 0;
+      max-width: 940px;
+      margin: -1.15rem auto 0;
       padding: 0 1rem 3rem;
     }
 
@@ -124,16 +165,14 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--sky-accent);
       color: var(--muted);
-      padding: 0.8rem 1rem;
+      padding: 0.8rem 1.05rem;
       border-radius: var(--radius-md);
       font-size: 0.84rem;
       margin-bottom: 1.1rem;
       box-shadow: var(--shadow);
     }
 
-    .disclaimer strong {
-      color: var(--text);
-    }
+    .disclaimer strong { color: var(--text); }
 
     nav {
       display: grid;
@@ -143,27 +182,29 @@
     }
 
     nav button {
-      padding: 0.78rem 1rem;
+      padding: 0.8rem 1rem;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 0.9rem;
+      border-radius: 15px;
+      font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     nav button:hover {
       border-color: #7dd3fc;
-      background: var(--sky-tint);
+      background: var(--ice);
+      transform: translateY(-1px);
     }
 
     nav button.active {
-      background: var(--sky-accent);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border-color: var(--sky-accent);
+      border-color: transparent;
+      box-shadow: 0 8px 18px -8px rgba(2, 132, 199, 0.55);
     }
 
     .card {
@@ -175,11 +216,18 @@
       box-shadow: var(--shadow);
     }
 
+    .card-top-accent {
+      height: 5px;
+      width: 64px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #38bdf8, #94a3b8);
+      margin-bottom: 0.75rem;
+    }
+
     .card h2 {
-      margin-top: 0;
-      font-size: 1.18rem;
+      margin: 0 0 0.35rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      color: var(--text);
     }
 
     .hidden { display: none !important; }
@@ -188,19 +236,23 @@
       display: flex;
       gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 0.95rem;
+      margin: 0.85rem 0;
     }
 
     .vault-chip {
-      border: 1px solid #bae6fd;
-      background: var(--sky-tint);
+      border: 1px solid var(--sky-mid);
+      background: var(--ice);
       color: var(--sky-dark);
-      padding: 0.42rem 0.85rem;
+      padding: 0.44rem 0.9rem;
       border-radius: var(--radius-pill);
       font-weight: 600;
       font-size: 0.83rem;
       cursor: pointer;
       transition: all 0.15s ease;
+    }
+
+    .vault-chip:hover {
+      background: var(--sky-tint);
     }
 
     .vault-chip.active {
@@ -214,7 +266,7 @@
       gap: 0.5rem;
       flex-wrap: wrap;
       margin-bottom: 1rem;
-      padding: 0.7rem;
+      padding: 0.75rem;
       border-radius: var(--radius-md);
       background: var(--surface-soft);
       border: 1px dashed var(--border-strong);
@@ -235,6 +287,7 @@
 
     input[type="password"],
     input[type="text"],
+    input[type="file"],
     select,
     textarea {
       width: 100%;
@@ -245,12 +298,13 @@
       margin-bottom: 0.85rem;
       background: var(--surface);
       color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--sky-accent);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
     }
 
     textarea {
@@ -262,18 +316,19 @@
       background: var(--sky-accent);
       color: #ffffff;
       border: none;
-      padding: 0.64rem 1.1rem;
+      padding: 0.62rem 1.05rem;
       border-radius: var(--radius-md);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      margin-right: 0.45rem;
-      margin-bottom: 0.45rem;
-      transition: background 0.15s ease;
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
 
     .btn:hover {
       background: var(--sky-dark);
+      transform: translateY(-1px);
     }
 
     .btn.soft {
@@ -282,7 +337,7 @@
     }
 
     .btn.soft:hover {
-      background: #bae6fd;
+      background: var(--sky-mid);
     }
 
     .btn.outline {
@@ -291,11 +346,15 @@
       border: 1px solid var(--border-strong);
     }
 
+    .btn.outline:hover {
+      background: var(--surface-soft);
+    }
+
     .btn.danger {
       background: #fff1f2;
       color: var(--danger);
       border: 1px solid #fecdd3;
-      padding: 0.42rem 0.8rem;
+      padding: 0.4rem 0.78rem;
       font-size: 0.8rem;
     }
 
@@ -303,6 +362,25 @@
       font-size: 0.84rem;
       color: var(--muted);
       margin-top: 0.2rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.9rem;
+    }
+
+    .sub-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+
+    .sub-panel h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
     }
 
     .filter-row {
@@ -319,17 +397,29 @@
     .item-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-left: 4px solid #7dd3fc;
-      border-radius: var(--radius-md);
+      border-left: 4px solid #38bdf8;
+      border-radius: 15px;
       padding: 0.95rem 1.1rem;
       margin-top: 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .item-card:hover {
+      border-left-color: var(--sky-dark);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.55rem;
     }
 
     .badge {
       display: inline-block;
       background: var(--sky-tint);
       color: var(--sky-dark);
-      padding: 0.18rem 0.6rem;
+      padding: 0.18rem 0.62rem;
       border-radius: var(--radius-pill);
       font-size: 0.74rem;
       font-weight: 600;
@@ -340,11 +430,12 @@
       display: inline-block;
       background: #f1f5f9;
       color: var(--muted);
-      padding: 0.16rem 0.55rem;
+      border: 1px solid var(--border);
+      padding: 0.16rem 0.6rem;
       border-radius: var(--radius-pill);
       font-size: 0.74rem;
       font-weight: 600;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
     }
 
     a {
@@ -353,9 +444,7 @@
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
+    a:hover { text-decoration: underline; }
 
     footer {
       text-align: center;
@@ -372,10 +461,12 @@
         <div class="brand-mark" aria-hidden="true">SH</div>
         <div>
           <h1>SafeHarbor</h1>
-          <p id="subtitle">Private local vaults, legal aid directory &amp; daily policy updates</p>
+          <p id="subtitle">Offline-ready encrypted vaults, legal aid &amp; daily policy updates</p>
         </div>
       </div>
       <div class="header-actions">
+        <span class="status-dot" id="netBadge">Online</span>
+        <button class="pill-btn hidden" id="installAppBtn" type="button">Install App</button>
         <button class="pill-btn" id="refreshDataBtn" type="button">Sync Updates</button>
         <button class="pill-btn" id="langToggle" type="button">Espanol</button>
       </div>
@@ -384,11 +475,11 @@
 
   <main class="container">
     <div class="disclaimer" id="disclaimerText">
-      <strong>Information only — not legal advice.</strong> SafeHarbor is an informational resource and encrypted local vault. Entries stay encrypted on your device using AES-GCM 256-bit and are never sent to a server.
+      <strong>Information only — not legal advice.</strong> SafeHarbor is an informational resource and offline local vault. Notes and files stay encrypted on your device using AES-GCM 256-bit and are never uploaded to a server.
     </div>
 
     <nav>
-      <button type="button" class="active" data-tab="vault" id="tabVaultBtn">Vaults</button>
+      <button type="button" class="active" data-tab="vault" id="tabVaultBtn">Vaults &amp; Docs</button>
       <button type="button" data-tab="legalaid" id="tabAidBtn">Pro Bono Legal Aid</button>
       <button type="button" data-tab="policies" id="tabPolicyBtn">Bills &amp; Policies</button>
     </nav>
@@ -396,18 +487,19 @@
     <!-- VAULTS TAB -->
     <section id="tab-vault">
       <div class="card">
-        <span class="meta-tag">PBKDF2 + AES-GCM 256-bit • Local Storage Only</span>
+        <div class="card-top-accent"></div>
+        <span class="meta-tag">PBKDF2 + AES-GCM 256-bit • Works Offline</span>
         <h2 id="vaultsHeading">Select or Create a Vault</h2>
         <div class="vault-row" id="vaultChips"></div>
 
         <div class="new-vault-bar">
-          <input type="text" id="newVaultName" placeholder="New vault name (e.g., Documents, Court, Family)..." />
+          <input type="text" id="newVaultName" placeholder="New vault name (e.g., IDs & Docs, Court, Family)..." />
           <button class="btn soft" id="addVaultBtn" type="button" style="margin-bottom:0;">Add Vault</button>
         </div>
 
         <div id="lockScreen">
           <p class="status" id="unlockDesc">
-            Enter a passphrase to unlock or create this vault on your device. If you forget a passphrase, that vault cannot be recovered.
+            Enter a passphrase to unlock or create this vault locally. If you forget a passphrase, that vault cannot be recovered.
           </p>
           <label for="passphraseInput" id="passLabel">Vault Passphrase</label>
           <input type="password" id="passphraseInput" placeholder="Enter passphrase..." />
@@ -419,18 +511,40 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
             <h3 id="myVaultTitle" style="margin:0;">Unlocked Vault</h3>
             <div>
+              <button class="btn soft" id="exportVaultBtn" type="button">Export Backup</button>
               <button class="btn outline" id="lockBtn" type="button">Lock Vault</button>
               <button class="btn danger" id="deleteVaultBtn" type="button">Remove Vault</button>
             </div>
           </div>
-          <div style="margin-top:1rem;">
-            <label for="noteTitle" id="noteTitleLabel">Entry Title</label>
-            <input type="text" id="noteTitle" placeholder="e.g., Case Reference, Legal Aid Contact" />
-            <label for="noteBody" id="noteBodyLabel">Encrypted Notes</label>
-            <textarea id="noteBody" placeholder="Write private details here..."></textarea>
-            <button class="btn" id="saveNoteBtn" type="button">Encrypt &amp; Save</button>
+
+          <div class="grid-two">
+            <div class="sub-panel">
+              <h4 id="notePanelTitle">Add Encrypted Note</h4>
+              <label for="noteTitle" id="noteTitleLabel">Note Title</label>
+              <input type="text" id="noteTitle" placeholder="e.g., Case Number, Attorney Contact" />
+              <label for="noteBody" id="noteBodyLabel">Private Details</label>
+              <textarea id="noteBody" placeholder="Write private details here..."></textarea>
+              <button class="btn" id="saveNoteBtn" type="button">Encrypt &amp; Save Note</button>
+            </div>
+
+            <div class="sub-panel">
+              <h4 id="docPanelTitle">Attach &amp; Encrypt Document (Offline)</h4>
+              <label for="docFileInput" id="docFileLabel">Choose File (PDF, Image, Text, etc.)</label>
+              <input type="file" id="docFileInput" />
+              <label for="docLabelInput" id="docLabelText">Document Label</label>
+              <input type="text" id="docLabelInput" placeholder="Optional label (defaults to file name)" />
+              <button class="btn soft" id="saveDocBtn" type="button">Encrypt &amp; Store File</button>
+              <p class="status" id="docStatus">Files are encrypted locally in your browser storage.</p>
+            </div>
           </div>
-          <div id="notesList" style="margin-top:1rem;"></div>
+
+          <div style="margin-top:1.1rem;">
+            <label for="vaultSearch">Filter Notes &amp; Documents</label>
+            <input type="text" id="vaultSearch" placeholder="Search saved titles, notes, or file names..." />
+          </div>
+
+          <div id="docsList" style="margin-top:0.6rem;"></div>
+          <div id="notesList" style="margin-top:0.6rem;"></div>
         </div>
       </div>
     </section>
@@ -438,10 +552,11 @@
     <!-- PRO BONO LEGAL AID TAB -->
     <section id="tab-legalaid" class="hidden">
       <div class="card">
+        <div class="card-top-accent"></div>
         <h2 id="aidTitle">Pro Bono Legal Aid Directory</h2>
         <p class="status" id="aidUpdated">Loading directory...</p>
         <div class="filter-row">
-          <input type="text" id="aidSearch" placeholder="Search organization, location, or service..." />
+          <input type="text" id="aidSearch" placeholder="Search organization, city, or service..." />
           <select id="aidLocationFilter">
             <option value="">All Locations</option>
           </select>
@@ -453,6 +568,7 @@
     <!-- POLICIES & BILLS TAB -->
     <section id="tab-policies" class="hidden">
       <div class="card">
+        <div class="card-top-accent"></div>
         <h2 id="policyTitle">Bills &amp; Policy Updates</h2>
         <p class="status" id="policyUpdated">Loading updates...</p>
         <div class="filter-row">
@@ -466,20 +582,21 @@
     </section>
 
     <footer id="footerText">
-      SafeHarbor — Local encryption and daily automated policy updates
+      SafeHarbor — Local encryption, offline PWA support &amp; daily policy updates
     </footer>
   </main>
 
   <script>
-    const VAULT_INDEX_KEY = "safeharbor_vault_names_v1";
-    const DEFAULT_VAULTS = ["Documents", "Case Notes", "Contacts"];
+    const VAULT_INDEX_KEY = "safeharbor_vault_names_v2";
+    const DEFAULT_VAULTS = ["IDs & Docs", "Court & Case", "Contacts"];
 
     let vaultNames = [];
     let activeVaultName = "";
     let vaultKey = null;
     let vaultSalt = null;
-    let vaultNotes = [];
+    let vaultPayload = { notes: [], docs: [] };
     let currentLang = "en";
+    let deferredInstallPrompt = null;
 
     let aidItems = [];
     let policyItems = [];
@@ -487,43 +604,65 @@
     const i18n = {
       en: {
         langBtn: "Espanol",
-        subtitle: "Private local vaults, legal aid directory & daily policy updates",
-        disclaimer: "<strong>Information only — not legal advice.</strong> SafeHarbor is an informational resource and encrypted local vault. Entries stay encrypted on your device using AES-GCM 256-bit and are never sent to a server.",
-        tabVault: "Vaults",
+        subtitle: "Offline-ready encrypted vaults, legal aid & daily policy updates",
+        disclaimer: "<strong>Information only — not legal advice.</strong> SafeHarbor is an informational resource and offline local vault. Notes and files stay encrypted on your device using AES-GCM 256-bit and are never uploaded to a server.",
+        tabVault: "Vaults & Docs",
         tabAid: "Pro Bono Legal Aid",
         tabPolicy: "Bills & Policies",
         vaultsHeading: "Select or Create a Vault",
-        unlockDesc: "Enter a passphrase to unlock or create this vault on your device. If you forget a passphrase, that vault cannot be recovered.",
+        unlockDesc: "Enter a passphrase to unlock or create this vault locally. If you forget a passphrase, that vault cannot be recovered.",
         passLabel: "Vault Passphrase",
         unlockBtn: "Unlock / Create Vault",
         lockBtn: "Lock Vault",
-        noteTitleLabel: "Entry Title",
-        noteBodyLabel: "Encrypted Notes",
-        saveNoteBtn: "Encrypt & Save",
+        noteTitleLabel: "Note Title",
+        noteBodyLabel: "Private Details",
+        saveNoteBtn: "Encrypt & Save Note",
         aidTitle: "Pro Bono Legal Aid Directory",
         policyTitle: "Bills & Policy Updates",
-        footer: "SafeHarbor — Local encryption and daily automated policy updates"
+        footer: "SafeHarbor — Local encryption, offline PWA support & daily policy updates"
       },
       es: {
         langBtn: "English",
-        subtitle: "Bovedas locales privadas, directorio legal y actualizaciones diarias",
-        disclaimer: "<strong>Solo informacion — no es asesoria legal.</strong> SafeHarbor es un recurso informativo y una boveda cifrada local. Los datos permanecen cifrados en tu dispositivo (AES-GCM 256-bit) y nunca se envian a un servidor.",
-        tabVault: "Bovedas",
+        subtitle: "Bovedas cifradas sin conexion, ayuda legal y cambios diarios",
+        disclaimer: "<strong>Solo informacion — no es asesoria legal.</strong> SafeHarbor es un recurso informativo y una boveda local sin conexion. Notas y archivos permanecen cifrados en tu dispositivo (AES-GCM 256-bit).",
+        tabVault: "Bovedas y Docs",
         tabAid: "Ayuda Legal Pro Bono",
         tabPolicy: "Proyectos y Politicas",
         vaultsHeading: "Selecciona o Crea una Boveda",
-        unlockDesc: "Ingresa una contrasena para desbloquear o crear esta boveda en tu dispositivo. Si olvidas la contrasena, no se podra recuperar.",
+        unlockDesc: "Ingresa una contrasena para desbloquear o crear esta boveda localmente. Si olvidas la contrasena, no se podra recuperar.",
         passLabel: "Contrasena de la Boveda",
         unlockBtn: "Desbloquear / Crear Boveda",
         lockBtn: "Bloquear Boveda",
         noteTitleLabel: "Titulo de la Nota",
-        noteBodyLabel: "Notas Cifradas",
-        saveNoteBtn: "Cifrar y Guardar",
+        noteBodyLabel: "Detalles Privados",
+        saveNoteBtn: "Cifrar y Guardar Nota",
         aidTitle: "Directorio de Ayuda Legal Pro Bono",
         policyTitle: "Proyectos de Ley y Actualizaciones de Politicas",
-        footer: "SafeHarbor — Cifrado local y actualizaciones diarias automaticas"
+        footer: "SafeHarbor — Cifrado local, modo sin conexion y actualizaciones diarias"
       }
     };
+
+    function updateNetBadge() {
+      const badge = document.getElementById("netBadge");
+      badge.textContent = navigator.onLine ? "Online" : "Offline Mode";
+    }
+    window.addEventListener("online", updateNetBadge);
+    window.addEventListener("offline", updateNetBadge);
+    updateNetBadge();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById("installAppBtn").classList.remove("hidden");
+    });
+
+    document.getElementById("installAppBtn").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("installAppBtn").classList.add("hidden");
+    });
 
     function applyLang() {
       const t = i18n[currentLang];
@@ -564,7 +703,7 @@
     });
 
     function storageKeyForVault(name) {
-      return "safeharbor_vault_data_" + encodeURIComponent(name);
+      return "safeharbor_vault_v2_" + encodeURIComponent(name);
     }
 
     function loadVaultList() {
@@ -587,7 +726,7 @@
     function lockCurrentVault() {
       vaultKey = null;
       vaultSalt = null;
-      vaultNotes = [];
+      vaultPayload = { notes: [], docs: [] };
       document.getElementById("passphraseInput").value = "";
       document.getElementById("vaultStatus").textContent = "";
       document.getElementById("unlockedScreen").classList.add("hidden");
@@ -650,10 +789,17 @@
     const dec = new TextDecoder();
 
     function toBase64(bytes) {
-      return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+      const arr = new Uint8Array(bytes);
+      let bin = "";
+      for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+      return btoa(bin);
     }
+
     function fromBase64(str) {
-      return Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
+      const bin = atob(str);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
     }
 
     async function deriveKey(passphrase, saltBytes) {
@@ -672,45 +818,120 @@
     async function saveEncryptedVault() {
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const cipher = await crypto.subtle.encrypt(
-        { name: "AES-GCM", iv }, vaultKey, enc.encode(JSON.stringify(vaultNotes))
+        { name: "AES-GCM", iv }, vaultKey, enc.encode(JSON.stringify(vaultPayload))
       );
       localStorage.setItem(storageKeyForVault(activeVaultName), JSON.stringify({
+        vaultName: activeVaultName,
         salt: toBase64(vaultSalt),
         iv: toBase64(iv),
         data: toBase64(cipher)
       }));
-      renderVaultChips();
     }
 
-    function renderNotes() {
-      const list = document.getElementById("notesList");
-      if (!vaultNotes.length) {
-        list.innerHTML = "<p class='status'>No encrypted entries in this vault yet.</p>";
-        return;
-      }
-      list.innerHTML = "";
-      vaultNotes.forEach((note, idx) => {
-        const div = document.createElement("div");
-        div.className = "item-card";
-        const h = document.createElement("h4");
-        h.style.margin = "0 0 0.25rem";
-        h.textContent = note.title;
-        const p = document.createElement("p");
-        p.style.margin = "0 0 0.65rem";
-        p.style.whiteSpace = "pre-wrap";
-        p.textContent = note.body;
-        const del = document.createElement("button");
-        del.className = "btn danger";
-        del.type = "button";
-        del.textContent = "Delete";
-        del.addEventListener("click", async () => {
-          vaultNotes.splice(idx, 1);
-          await saveEncryptedVault();
-          renderNotes();
-        });
-        div.append(h, p, del);
-        list.appendChild(div);
+    function renderVaultItems() {
+      const filter = document.getElementById("vaultSearch").value.trim().toLowerCase();
+      const docs = (vaultPayload.docs || []).filter((d) => {
+        const blob = `${d.label || ""} ${d.fileName || ""}`.toLowerCase();
+        return !filter || blob.includes(filter);
       });
+      const notes = (vaultPayload.notes || []).filter((n) => {
+        const blob = `${n.title || ""} ${n.body || ""}`.toLowerCase();
+        return !filter || blob.includes(filter);
+      });
+
+      const docsEl = document.getElementById("docsList");
+      if (!docs.length) {
+        docsEl.innerHTML = "<p class='status'>No encrypted documents in this vault yet.</p>";
+      } else {
+        docsEl.innerHTML = "";
+        docs.forEach((doc) => {
+          const realIdx = vaultPayload.docs.indexOf(doc);
+          const card = document.createElement("div");
+          card.className = "item-card";
+          const title = document.createElement("h4");
+          title.style.margin = "0 0 0.25rem";
+          title.textContent = doc.label || doc.fileName;
+          const meta = document.createElement("div");
+          meta.className = "status";
+          meta.textContent = `${doc.fileName} (${Math.max(1, Math.round((doc.size || 0) / 1024))} KB)`;
+
+          const actions = document.createElement("div");
+          actions.className = "item-actions";
+
+          const dlBtn = document.createElement("button");
+          dlBtn.className = "btn soft";
+          dlBtn.type = "button";
+          dlBtn.textContent = "Download File";
+          dlBtn.addEventListener("click", () => {
+            const bytes = fromBase64(doc.base64Data);
+            const blob = new Blob([bytes], { type: doc.mimeType || "application/octet-stream" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = doc.fileName || "document";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn danger";
+          delBtn.type = "button";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", async () => {
+            vaultPayload.docs.splice(realIdx, 1);
+            await saveEncryptedVault();
+            renderVaultItems();
+          });
+
+          actions.append(dlBtn, delBtn);
+          card.append(title, meta, actions);
+          docsEl.appendChild(card);
+        });
+      }
+
+      const notesEl = document.getElementById("notesList");
+      if (!notes.length) {
+        notesEl.innerHTML = "<p class='status'>No encrypted notes in this vault yet.</p>";
+      } else {
+        notesEl.innerHTML = "";
+        notes.forEach((note) => {
+          const realIdx = vaultPayload.notes.indexOf(note);
+          const card = document.createElement("div");
+          card.className = "item-card";
+          const h = document.createElement("h4");
+          h.style.margin = "0 0 0.25rem";
+          h.textContent = note.title;
+          const p = document.createElement("p");
+          p.style.margin = "0 0 0.45rem";
+          p.style.whiteSpace = "pre-wrap";
+          p.textContent = note.body;
+
+          const actions = document.createElement("div");
+          actions.className = "item-actions";
+
+          const copyBtn = document.createElement("button");
+          copyBtn.className = "btn outline";
+          copyBtn.type = "button";
+          copyBtn.textContent = "Copy";
+          copyBtn.addEventListener("click", () => {
+            navigator.clipboard?.writeText(`${note.title}\n${note.body}`).catch(() => {});
+          });
+
+          const del = document.createElement("button");
+          del.className = "btn danger";
+          del.type = "button";
+          del.textContent = "Delete";
+          del.addEventListener("click", async () => {
+            vaultPayload.notes.splice(realIdx, 1);
+            await saveEncryptedVault();
+            renderVaultItems();
+          });
+
+          actions.append(copyBtn, del);
+          card.append(h, p, actions);
+          notesEl.appendChild(card);
+        });
+      }
     }
 
     document.getElementById("unlockBtn").addEventListener("click", async () => {
@@ -726,23 +947,27 @@
           const parsed = JSON.parse(saved);
           vaultSalt = fromBase64(parsed.salt);
           vaultKey = await deriveKey(pass, vaultSalt);
-          const plain = await crypto.subtle.decrypt(
-            { name: "AES-GCM", iv: fromBase64(parsed.iv) },
-            vaultKey,
-            fromBase64(parsed.data)
-          );
-          vaultNotes = JSON.parse(dec.decode(plain));
+          const plain = JSON.parse(dec.decode(
+            await crypto.subtle.decrypt(
+              { name: "AES-GCM", iv: fromBase64(parsed.iv) },
+              vaultKey,
+              fromBase64(parsed.data)
+            )
+          ));
+          vaultPayload = Array.isArray(plain)
+            ? { notes: plain, docs: [] }
+            : { notes: plain.notes || [], docs: plain.docs || [] };
         } else {
           vaultSalt = crypto.getRandomValues(new Uint8Array(16));
           vaultKey = await deriveKey(pass, vaultSalt);
-          vaultNotes = [];
+          vaultPayload = { notes: [], docs: [] };
           await saveEncryptedVault();
         }
         status.textContent = "";
         updateUnlockedTitle();
         document.getElementById("lockScreen").classList.add("hidden");
         document.getElementById("unlockedScreen").classList.remove("hidden");
-        renderNotes();
+        renderVaultItems();
       } catch {
         status.textContent = "Incorrect passphrase for " + activeVaultName + ".";
       }
@@ -754,12 +979,55 @@
       const title = document.getElementById("noteTitle").value.trim();
       const body = document.getElementById("noteBody").value.trim();
       if (!title || !body || !vaultKey) return;
-      vaultNotes.unshift({ title, body, created: new Date().toISOString() });
+      vaultPayload.notes.unshift({ title, body, created: new Date().toISOString() });
       await saveEncryptedVault();
       document.getElementById("noteTitle").value = "";
       document.getElementById("noteBody").value = "";
-      renderNotes();
+      renderVaultItems();
     });
+
+    document.getElementById("saveDocBtn").addEventListener("click", async () => {
+      const fileInput = document.getElementById("docFileInput");
+      const docStatus = document.getElementById("docStatus");
+      const file = fileInput.files && fileInput.files[0];
+      if (!file || !vaultKey) {
+        docStatus.textContent = "Select a file first.";
+        return;
+      }
+      if (file.size > 1500000) {
+        docStatus.textContent = "Choose a file under 1.5 MB so browser storage stays fast.";
+        return;
+      }
+      const buffer = await file.arrayBuffer();
+      const label = document.getElementById("docLabelInput").value.trim() || file.name;
+      vaultPayload.docs.unshift({
+        label,
+        fileName: file.name,
+        mimeType: file.type || "application/octet-stream",
+        size: file.size,
+        base64Data: toBase64(buffer),
+        created: new Date().toISOString()
+      });
+      await saveEncryptedVault();
+      fileInput.value = "";
+      document.getElementById("docLabelInput").value = "";
+      docStatus.textContent = "Encrypted and saved offline.";
+      renderVaultItems();
+    });
+
+    document.getElementById("exportVaultBtn").addEventListener("click", () => {
+      const raw = localStorage.getItem(storageKeyForVault(activeVaultName));
+      if (!raw) return;
+      const blob = new Blob([raw], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `safeharbor-backup-${activeVaultName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.getElementById("vaultSearch").addEventListener("input", renderVaultItems);
 
     function renderAidDirectory() {
       const q = document.getElementById("aidSearch").value.trim().toLowerCase();
@@ -823,7 +1091,7 @@
         locSelect.innerHTML = '<option value="">All Locations</option>' + locations.map((l) => `<option value="${l}">${l}</option>`).join("");
         renderAidDirectory();
       } catch {
-        document.getElementById("aidList").innerHTML = "<p class='status'>Could not load legalaid.json.</p>";
+        document.getElementById("aidList").innerHTML = "<p class='status'>Could not load legalaid.json (or still cached offline).</p>";
       }
 
       try {
@@ -837,7 +1105,7 @@
         catSelect.innerHTML = '<option value="">All Categories</option>' + categories.map((c) => `<option value="${c}">${c}</option>`).join("");
         renderPolicies();
       } catch {
-        document.getElementById("policyList").innerHTML = "<p class='status'>Could not load policies.json.</p>";
+        document.getElementById("policyList").innerHTML = "<p class='status'>Could not load policies.json (or still cached offline).</p>";
       }
     }
 
@@ -855,4 +1123,4 @@
     loadDataFiles();
   </script>
 </body>
-</html>
+</html> 
