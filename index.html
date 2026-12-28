@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeHarbor — Encrypted Vaults, Pro Bono Aid & Policy Tracker</title>
+  <title>SafeHarbor — Encrypted Vaults, Legal Aid & Policy Updates</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#ec4899" />
+  <meta name="theme-color" content="#38bdf8" />
   <style>
     :root {
-      --pink: #ec4899;
-      --pink-soft: #fdf2f8;
-      --pink-border: #fbcfe8;
-      --sky: #0284c7;
-      --sky-soft: #f0f9ff;
-      --sky-border: #bae6fd;
-      --lavender: #8b5cf6;
-      --bg-grad: linear-gradient(145deg, #fff1f7 0%, #f5f9ff 48%, #eef7ff 100%);
-      --header-grad: linear-gradient(115deg, #f472b6 0%, #ec4899 35%, #38bdf8 78%, #0284c7 100%);
-      --card: rgba(255, 255, 255, 0.92);
+      --bg-page: #f8fafc;
+      --bg-grad: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 45%, #f1f5f9 100%);
+      --header-grad: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 55%, #0284c7 100%);
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --sky-tint: #e0f2fe;
+      --sky-accent: #0284c7;
+      --sky-dark: #0369a1;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
-      --danger: #e11d48;
-      --shadow: 0 12px 28px -8px rgba(236, 72, 153, 0.12), 0 6px 14px -6px rgba(2, 132, 199, 0.12);
+      --border-strong: #cbd5e1;
+      --danger: #be123c;
+      --shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
     }
 
     * { box-sizing: border-box; }
@@ -39,15 +41,15 @@
 
     header {
       background: var(--header-grad);
-      color: #fff;
-      padding: 1.6rem 1.25rem 2.3rem;
-      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.18);
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
+      color: #ffffff;
+      padding: 1.5rem 1.25rem 2.1rem;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 8px 20px -10px rgba(2, 132, 199, 0.35);
     }
 
     .header-inner {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -59,147 +61,152 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
-    .brand-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(8px);
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.65rem;
+      font-size: 1.5rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      font-weight: 800;
     }
 
     header p {
-      margin: 0.2rem 0 0;
-      font-size: 0.9rem;
-      opacity: 0.96;
+      margin: 0.15rem 0 0;
+      font-size: 0.88rem;
+      opacity: 0.95;
     }
 
     .header-actions {
       display: flex;
       gap: 0.5rem;
-      align-items: center;
       flex-wrap: wrap;
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.24);
-      color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      padding: 0.48rem 0.95rem;
-      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
       cursor: pointer;
-      font-weight: 700;
-      font-size: 0.86rem;
-      transition: transform 0.15s ease, background 0.2s ease;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background 0.15s ease;
     }
 
     .pill-btn:hover {
-      background: rgba(255, 255, 255, 0.36);
-      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.34);
     }
 
     .container {
-      max-width: 960px;
-      margin: -1.15rem auto 0;
+      max-width: 920px;
+      margin: -1.05rem auto 0;
       padding: 0 1rem 3rem;
     }
 
     .disclaimer {
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
-      color: #92400e;
-      padding: 0.8rem 1.1rem;
-      border-radius: 16px;
-      font-size: 0.86rem;
-      margin-bottom: 1.15rem;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sky-accent);
+      color: var(--muted);
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      margin-bottom: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .disclaimer strong {
+      color: var(--text);
     }
 
     nav {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.65rem;
-      margin-bottom: 1.2rem;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1.15rem;
     }
 
     nav button {
-      padding: 0.85rem 1rem;
-      border: 1.5px solid var(--pink-border);
-      background: var(--card);
+      padding: 0.78rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
-      border-radius: 18px;
-      font-weight: 700;
-      font-size: 0.92rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     nav button:hover {
-      transform: translateY(-2px);
+      border-color: #7dd3fc;
+      background: var(--sky-tint);
     }
 
     nav button.active {
-      background: linear-gradient(120deg, #ec4899 0%, #38bdf8 100%);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
+      background: var(--sky-accent);
+      color: #ffffff;
+      border-color: var(--sky-accent);
     }
 
     .card {
-      background: var(--card);
-      border: 1.5px solid #f1f5f9;
-      border-radius: 22px;
-      padding: 1.45rem;
-      margin-bottom: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      margin-bottom: 1.15rem;
       box-shadow: var(--shadow);
     }
 
     .card h2 {
       margin-top: 0;
-      font-size: 1.25rem;
-      color: #0f172a;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .hidden { display: none !important; }
 
-    .vault-selector-row {
+    .vault-row {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
 
     .vault-chip {
-      border: 1.5px solid var(--sky-border);
-      background: var(--sky-soft);
-      color: #0369a1;
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.84rem;
+      border: 1px solid #bae6fd;
+      background: var(--sky-tint);
+      color: var(--sky-dark);
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.83rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .vault-chip.active {
-      background: linear-gradient(120deg, #f472b6 0%, #0ea5e9 100%);
-      color: #fff;
-      border-color: transparent;
+      background: var(--sky-accent);
+      color: #ffffff;
+      border-color: var(--sky-accent);
     }
 
     .new-vault-bar {
@@ -207,10 +214,10 @@
       gap: 0.5rem;
       flex-wrap: wrap;
       margin-bottom: 1rem;
-      padding: 0.75rem;
-      border-radius: 16px;
-      background: var(--pink-soft);
-      border: 1px dashed #f9a8d4;
+      padding: 0.7rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
     }
 
     .new-vault-bar input {
@@ -220,10 +227,10 @@
 
     label {
       display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 0.35rem;
-      color: #334155;
+      font-weight: 600;
+      font-size: 0.86rem;
+      margin-bottom: 0.32rem;
+      color: var(--text);
     }
 
     input[type="password"],
@@ -231,67 +238,69 @@
     select,
     textarea {
       width: 100%;
-      padding: 0.72rem 0.9rem;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      font-size: 0.94rem;
-      margin-bottom: 0.9rem;
-      background: #fff;
+      padding: 0.68rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
+      background: var(--surface);
       color: var(--text);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #ec4899;
-      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.16);
+      border-color: var(--sky-accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
 
     textarea {
-      min-height: 95px;
+      min-height: 92px;
       resize: vertical;
     }
 
     .btn {
-      background: linear-gradient(120deg, #ec4899 0%, #38bdf8 100%);
-      color: #fff;
+      background: var(--sky-accent);
+      color: #ffffff;
       border: none;
-      padding: 0.68rem 1.15rem;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      padding: 0.64rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
       margin-right: 0.45rem;
       margin-bottom: 0.45rem;
-      box-shadow: 0 6px 14px rgba(56, 189, 248, 0.22);
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: background 0.15s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.96;
+      background: var(--sky-dark);
     }
 
-    .btn.sky {
-      background: linear-gradient(120deg, #0284c7 0%, #38bdf8 100%);
+    .btn.soft {
+      background: var(--sky-tint);
+      color: var(--sky-dark);
     }
 
-    .btn.danger {
-      background: linear-gradient(120deg, #fb7185 0%, #e11d48 100%);
-      padding: 0.45rem 0.85rem;
-      font-size: 0.82rem;
-      box-shadow: none;
+    .btn.soft:hover {
+      background: #bae6fd;
     }
 
     .btn.outline {
-      background: #fff;
-      color: #db2777;
-      border: 1.5px solid #f9a8d4;
-      box-shadow: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn.danger {
+      background: #fff1f2;
+      color: var(--danger);
+      border: 1px solid #fecdd3;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.8rem;
     }
 
     .status {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-top: 0.2rem;
     }
@@ -299,7 +308,7 @@
     .filter-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.65rem;
+      gap: 0.6rem;
       margin-bottom: 0.75rem;
     }
 
@@ -307,45 +316,40 @@
       margin-bottom: 0;
     }
 
-    .note-card, .resource-card {
-      background: #ffffff;
-      border: 1.5px solid #f1f5f9;
-      border-left: 5px solid #ec4899;
-      border-radius: 16px;
-      padding: 1rem 1.15rem;
-      margin-top: 0.85rem;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-
-    .resource-card.aid {
-      border-left-color: #0284c7;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
-    }
-
-    .resource-card.policy {
-      border-left-color: #ec4899;
-      background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+    .item-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid #7dd3fc;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      margin-top: 0.8rem;
     }
 
     .badge {
       display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin: 0.15rem 0.35rem 0.15rem 0;
+      background: var(--sky-tint);
+      color: var(--sky-dark);
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin: 0.15rem 0.3rem 0.15rem 0;
     }
 
-    .badge.pink {
-      background: #fce7f3;
-      color: #be185d;
+    .meta-tag {
+      display: inline-block;
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
     }
 
     a {
-      color: #0284c7;
-      font-weight: 700;
+      color: var(--sky-dark);
+      font-weight: 600;
       text-decoration: none;
     }
 
@@ -353,22 +357,9 @@
       text-decoration: underline;
     }
 
-    .security-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: #fce7f3;
-      color: #be185d;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 0.65rem;
-    }
-
     footer {
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-top: 1.5rem;
     }
@@ -378,45 +369,45 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🗽</div>
+        <div class="brand-mark" aria-hidden="true">SH</div>
         <div>
           <h1>SafeHarbor</h1>
-          <p id="subtitle">Private local vaults, pro bono directories &amp; daily policy updates</p>
+          <p id="subtitle">Private local vaults, legal aid directory &amp; daily policy updates</p>
         </div>
       </div>
       <div class="header-actions">
-        <button class="pill-btn" id="refreshDataBtn" type="button">↻ Sync Daily Data</button>
-        <button class="pill-btn" id="langToggle" type="button">Español</button>
+        <button class="pill-btn" id="refreshDataBtn" type="button">Sync Updates</button>
+        <button class="pill-btn" id="langToggle" type="button">Espanol</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <div class="disclaimer" id="disclaimerText">
-      <strong>Information only — not legal advice.</strong> SafeHarbor is an educational tool and local encrypted vault. Vault entries stay encrypted on your device using AES-GCM 256-bit and are never sent to a server.
+      <strong>Information only — not legal advice.</strong> SafeHarbor is an informational resource and encrypted local vault. Entries stay encrypted on your device using AES-GCM 256-bit and are never sent to a server.
     </div>
 
     <nav>
-      <button type="button" class="active" data-tab="vault" id="tabVaultBtn">💗 My Vaults</button>
-      <button type="button" data-tab="legalaid" id="tabAidBtn">🩵 Pro Bono Legal Aid</button>
-      <button type="button" data-tab="policies" id="tabPolicyBtn">✨ Bills &amp; Policy Updates</button>
+      <button type="button" class="active" data-tab="vault" id="tabVaultBtn">Vaults</button>
+      <button type="button" data-tab="legalaid" id="tabAidBtn">Pro Bono Legal Aid</button>
+      <button type="button" data-tab="policies" id="tabPolicyBtn">Bills &amp; Policies</button>
     </nav>
 
     <!-- VAULTS TAB -->
     <section id="tab-vault">
       <div class="card">
-        <div class="security-pill">🔐 Multiple Local Vaults • PBKDF2 + AES-GCM 256-bit</div>
-        <h2 id="vaultsHeading">Choose or Create a Vault</h2>
-        <div class="vault-selector-row" id="vaultChips"></div>
+        <span class="meta-tag">PBKDF2 + AES-GCM 256-bit • Local Storage Only</span>
+        <h2 id="vaultsHeading">Select or Create a Vault</h2>
+        <div class="vault-row" id="vaultChips"></div>
 
         <div class="new-vault-bar">
-          <input type="text" id="newVaultName" placeholder="New vault name (e.g., Family, Work, Court)..." />
-          <button class="btn sky" id="addVaultBtn" type="button" style="margin-bottom:0;">+ Add Vault</button>
+          <input type="text" id="newVaultName" placeholder="New vault name (e.g., Documents, Court, Family)..." />
+          <button class="btn soft" id="addVaultBtn" type="button" style="margin-bottom:0;">Add Vault</button>
         </div>
 
         <div id="lockScreen">
           <p class="status" id="unlockDesc">
-            Enter a passphrase to unlock or initialize this vault on your device. Each vault can use its own passphrase or share one. If you forget a passphrase, that vault cannot be recovered.
+            Enter a passphrase to unlock or create this vault on your device. If you forget a passphrase, that vault cannot be recovered.
           </p>
           <label for="passphraseInput" id="passLabel">Vault Passphrase</label>
           <input type="password" id="passphraseInput" placeholder="Enter passphrase..." />
@@ -426,18 +417,18 @@
 
         <div class="hidden" id="unlockedScreen">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-            <h3 id="myVaultTitle" style="margin:0;">Unlocked Vault Notes</h3>
+            <h3 id="myVaultTitle" style="margin:0;">Unlocked Vault</h3>
             <div>
               <button class="btn outline" id="lockBtn" type="button">Lock Vault</button>
               <button class="btn danger" id="deleteVaultBtn" type="button">Remove Vault</button>
             </div>
           </div>
           <div style="margin-top:1rem;">
-            <label for="noteTitle" id="noteTitleLabel">Document / Note Title</label>
-            <input type="text" id="noteTitle" placeholder="e.g., Passport Info, A-Number, Attorney Contact" />
-            <label for="noteBody" id="noteBodyLabel">Encrypted Details</label>
+            <label for="noteTitle" id="noteTitleLabel">Entry Title</label>
+            <input type="text" id="noteTitle" placeholder="e.g., Case Reference, Legal Aid Contact" />
+            <label for="noteBody" id="noteBodyLabel">Encrypted Notes</label>
             <textarea id="noteBody" placeholder="Write private details here..."></textarea>
-            <button class="btn" id="saveNoteBtn" type="button">Encrypt &amp; Save Entry</button>
+            <button class="btn" id="saveNoteBtn" type="button">Encrypt &amp; Save</button>
           </div>
           <div id="notesList" style="margin-top:1rem;"></div>
         </div>
@@ -450,7 +441,7 @@
         <h2 id="aidTitle">Pro Bono Legal Aid Directory</h2>
         <p class="status" id="aidUpdated">Loading directory...</p>
         <div class="filter-row">
-          <input type="text" id="aidSearch" placeholder="Search by organization, city, or service..." />
+          <input type="text" id="aidSearch" placeholder="Search organization, location, or service..." />
           <select id="aidLocationFilter">
             <option value="">All Locations</option>
           </select>
@@ -462,10 +453,10 @@
     <!-- POLICIES & BILLS TAB -->
     <section id="tab-policies" class="hidden">
       <div class="card">
-        <h2 id="policyTitle">Immigration Bills &amp; Policy Updates</h2>
-        <p class="status" id="policyUpdated">Loading policy updates...</p>
+        <h2 id="policyTitle">Bills &amp; Policy Updates</h2>
+        <p class="status" id="policyUpdated">Loading updates...</p>
         <div class="filter-row">
-          <input type="text" id="policySearch" placeholder="Search bills, keywords, or summaries..." />
+          <input type="text" id="policySearch" placeholder="Search bills or policy keywords..." />
           <select id="policyCategoryFilter">
             <option value="">All Categories</option>
           </select>
@@ -475,13 +466,13 @@
     </section>
 
     <footer id="footerText">
-      SafeHarbor • Encrypted locally on your device • Updated daily via GitHub Actions
+      SafeHarbor — Local encryption and daily automated policy updates
     </footer>
   </main>
 
   <script>
     const VAULT_INDEX_KEY = "safeharbor_vault_names_v1";
-    const DEFAULT_VAULTS = ["Identity & Docs", "Legal & Court", "Emergency Contacts"];
+    const DEFAULT_VAULTS = ["Documents", "Case Notes", "Contacts"];
 
     let vaultNames = [];
     let activeVaultName = "";
@@ -495,42 +486,42 @@
 
     const i18n = {
       en: {
-        langBtn: "Español",
-        subtitle: "Private local vaults, pro bono directories & daily policy updates",
-        disclaimer: "<strong>Information only — not legal advice.</strong> SafeHarbor is an educational tool and local encrypted vault. Vault entries stay encrypted on your device using AES-GCM 256-bit and are never sent to a server.",
-        tabVault: "💗 My Vaults",
-        tabAid: "🩵 Pro Bono Legal Aid",
-        tabPolicy: "✨ Bills & Policy Updates",
-        vaultsHeading: "Choose or Create a Vault",
-        unlockDesc: "Enter a passphrase to unlock or initialize this vault on your device. Each vault can use its own passphrase or share one. If you forget a passphrase, that vault cannot be recovered.",
+        langBtn: "Espanol",
+        subtitle: "Private local vaults, legal aid directory & daily policy updates",
+        disclaimer: "<strong>Information only — not legal advice.</strong> SafeHarbor is an informational resource and encrypted local vault. Entries stay encrypted on your device using AES-GCM 256-bit and are never sent to a server.",
+        tabVault: "Vaults",
+        tabAid: "Pro Bono Legal Aid",
+        tabPolicy: "Bills & Policies",
+        vaultsHeading: "Select or Create a Vault",
+        unlockDesc: "Enter a passphrase to unlock or create this vault on your device. If you forget a passphrase, that vault cannot be recovered.",
         passLabel: "Vault Passphrase",
         unlockBtn: "Unlock / Create Vault",
         lockBtn: "Lock Vault",
-        noteTitleLabel: "Document / Note Title",
-        noteBodyLabel: "Encrypted Details",
-        saveNoteBtn: "Encrypt & Save Entry",
+        noteTitleLabel: "Entry Title",
+        noteBodyLabel: "Encrypted Notes",
+        saveNoteBtn: "Encrypt & Save",
         aidTitle: "Pro Bono Legal Aid Directory",
-        policyTitle: "Immigration Bills & Policy Updates",
-        footer: "SafeHarbor • Encrypted locally on your device • Updated daily via GitHub Actions"
+        policyTitle: "Bills & Policy Updates",
+        footer: "SafeHarbor — Local encryption and daily automated policy updates"
       },
       es: {
         langBtn: "English",
-        subtitle: "Bóvedas locales privadas, directorios legales y cambios diarios",
-        disclaimer: "<strong>Solo información — no es asesoría legal.</strong> SafeHarbor es una herramienta educativa y una bóveda cifrada local. Los datos permanecen cifrados en este dispositivo (AES-GCM 256-bit) y nunca se envían a un servidor.",
-        tabVault: "💗 Mis Bóvedas",
-        tabAid: "🩵 Ayuda Legal Pro Bono",
-        tabPolicy: "✨ Proyectos de Ley y Políticas",
-        vaultsHeading: "Elige o Crea una Bóveda",
-        unlockDesc: "Ingresa una contraseña para desbloquear o crear esta bóveda en tu dispositivo. Si olvidas la contraseña, no se podrá recuperar esa bóveda.",
-        passLabel: "Contraseña de la Bóveda",
-        unlockBtn: "Desbloquear / Crear Bóveda",
-        lockBtn: "Bloquear Bóveda",
-        noteTitleLabel: "Título del Documento / Nota",
-        noteBodyLabel: "Detalles Cifrados",
+        subtitle: "Bovedas locales privadas, directorio legal y actualizaciones diarias",
+        disclaimer: "<strong>Solo informacion — no es asesoria legal.</strong> SafeHarbor es un recurso informativo y una boveda cifrada local. Los datos permanecen cifrados en tu dispositivo (AES-GCM 256-bit) y nunca se envian a un servidor.",
+        tabVault: "Bovedas",
+        tabAid: "Ayuda Legal Pro Bono",
+        tabPolicy: "Proyectos y Politicas",
+        vaultsHeading: "Selecciona o Crea una Boveda",
+        unlockDesc: "Ingresa una contrasena para desbloquear o crear esta boveda en tu dispositivo. Si olvidas la contrasena, no se podra recuperar.",
+        passLabel: "Contrasena de la Boveda",
+        unlockBtn: "Desbloquear / Crear Boveda",
+        lockBtn: "Bloquear Boveda",
+        noteTitleLabel: "Titulo de la Nota",
+        noteBodyLabel: "Notas Cifradas",
         saveNoteBtn: "Cifrar y Guardar",
         aidTitle: "Directorio de Ayuda Legal Pro Bono",
-        policyTitle: "Proyectos de Ley y Actualizaciones de Políticas",
-        footer: "SafeHarbor • Cifrado localmente en tu dispositivo • Actualización diaria"
+        policyTitle: "Proyectos de Ley y Actualizaciones de Politicas",
+        footer: "SafeHarbor — Cifrado local y actualizaciones diarias automaticas"
       }
     };
 
@@ -561,7 +552,6 @@
       applyLang();
     });
 
-    // Tabs
     document.querySelectorAll("nav button").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
@@ -573,7 +563,6 @@
       });
     });
 
-    // Vaults management
     function storageKeyForVault(name) {
       return "safeharbor_vault_data_" + encodeURIComponent(name);
     }
@@ -606,7 +595,7 @@
     }
 
     function updateUnlockedTitle() {
-      const prefix = currentLang === "es" ? "Bóveda: " : "Vault: ";
+      const prefix = currentLang === "es" ? "Boveda: " : "Vault: ";
       document.getElementById("myVaultTitle").textContent = prefix + activeVaultName;
     }
 
@@ -616,9 +605,8 @@
       vaultNames.forEach((name) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        const exists = Boolean(localStorage.getItem(storageKeyForVault(name)));
         btn.className = "vault-chip" + (name === activeVaultName ? " active" : "");
-        btn.textContent = (exists ? "🔒 " : "✨ ") + name;
+        btn.textContent = name;
         btn.addEventListener("click", () => {
           if (name !== activeVaultName) {
             lockCurrentVault();
@@ -658,7 +646,6 @@
       renderVaultChips();
     });
 
-    // Web Crypto helpers
     const enc = new TextEncoder();
     const dec = new TextDecoder();
 
@@ -704,7 +691,7 @@
       list.innerHTML = "";
       vaultNotes.forEach((note, idx) => {
         const div = document.createElement("div");
-        div.className = "note-card";
+        div.className = "item-card";
         const h = document.createElement("h4");
         h.style.margin = "0 0 0.25rem";
         h.textContent = note.title;
@@ -734,8 +721,7 @@
         return;
       }
       try {
-        const keyStorage = storageKeyForVault(activeVaultName);
-        const saved = localStorage.getItem(keyStorage);
+        const saved = localStorage.getItem(storageKeyForVault(activeVaultName));
         if (saved) {
           const parsed = JSON.parse(saved);
           vaultSalt = fromBase64(parsed.salt);
@@ -757,7 +743,7 @@
         document.getElementById("lockScreen").classList.add("hidden");
         document.getElementById("unlockedScreen").classList.remove("hidden");
         renderNotes();
-      } catch (e) {
+      } catch {
         status.textContent = "Incorrect passphrase for " + activeVaultName + ".";
       }
     });
@@ -775,7 +761,6 @@
       renderNotes();
     });
 
-    // Pro Bono directory rendering & filtering
     function renderAidDirectory() {
       const q = document.getElementById("aidSearch").value.trim().toLowerCase();
       const loc = document.getElementById("aidLocationFilter").value;
@@ -787,20 +772,19 @@
 
       const container = document.getElementById("aidList");
       if (!filtered.length) {
-        container.innerHTML = "<p class='status'>No matching legal aid organizations found.</p>";
+        container.innerHTML = "<p class='status'>No matching legal aid listings found.</p>";
         return;
       }
       container.innerHTML = filtered.map((item) => `
-        <div class="resource-card aid">
-          <h3 style="margin:0 0 0.25rem;">${item.name}</h3>
-          <p class="status" style="margin:0 0 0.45rem;">📍 ${item.location || "Nationwide"} &bull; 📞 ${item.phone || "See website"}</p>
+        <div class="item-card">
+          <h3 style="margin:0 0 0.25rem; font-size:1rem;">${item.name}</h3>
+          <p class="status" style="margin:0 0 0.45rem;">${item.location || "Nationwide"} — Phone: ${item.phone || "See website"}</p>
           <div>${(item.services || []).map((s) => `<span class="badge">${s}</span>`).join("")}</div>
-          ${item.website ? `<p style="margin:0.55rem 0 0;"><a href="${item.website}" target="_blank" rel="noopener">Visit official directory / website &rarr;</a></p>` : ""}
+          ${item.website ? `<p style="margin:0.55rem 0 0;"><a href="${item.website}" target="_blank" rel="noopener">Official website</a></p>` : ""}
         </div>
       `).join("");
     }
 
-    // Policies & Bills rendering & filtering
     function renderPolicies() {
       const q = document.getElementById("policySearch").value.trim().toLowerCase();
       const cat = document.getElementById("policyCategoryFilter").value;
@@ -816,12 +800,12 @@
         return;
       }
       container.innerHTML = filtered.map((item) => `
-        <div class="resource-card policy">
-          <span class="badge pink">${item.category || "Update"}</span>
+        <div class="item-card">
+          <span class="badge">${item.category || "Update"}</span>
           <span class="status">${item.date || ""}</span>
-          <h3 style="margin:0.4rem 0 0.25rem;">${item.title}</h3>
+          <h3 style="margin:0.35rem 0 0.25rem; font-size:1rem;">${item.title}</h3>
           <p style="margin:0 0 0.45rem;">${item.summary || ""}</p>
-          ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">Read official bill / notice &rarr;</a>` : ""}
+          ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">Official source</a>` : ""}
         </div>
       `).join("");
     }
