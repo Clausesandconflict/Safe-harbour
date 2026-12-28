@@ -349,6 +349,46 @@
       margin-top: 0.75rem;
     }
 
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .entry-head h3 {
+      margin: 0.35rem 0 0.25rem;
+      font-size: 1rem;
+    }
+
+    .expand-tag {
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+      border: 1px solid var(--rose-line);
+      border-radius: var(--r-pill);
+      padding: 0.2rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .details-box {
+      margin-top: 0.7rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--line-strong);
+    }
+
+    .details-box ul {
+      margin: 0.35rem 0 0.6rem 1.15rem;
+      padding: 0;
+    }
+
+    .details-box li {
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+
     .entry-btns {
       display: flex;
       gap: 0.4rem;
@@ -423,7 +463,7 @@
     <div class="wrap header-row">
       <div>
         <h1>SafeHarbor</h1>
-        <p id="subtitle">Your documents. Your rights. Your resources.</p>
+        <p id="subtitle">Your documents. Your rights. Your resources. • Created by Stuthi Uppalapati</p>
       </div>
       <div class="controls">
         <span class="net-tag" id="netStatus">Online</span>
@@ -444,7 +484,7 @@
 
   <main class="wrap">
     <div class="notice" id="noticeBox">
-      <strong>Information only — not legal advice.</strong> Laws and procedures vary by jurisdiction. SafeHarbor stores vault notes and files locally on your device using PBKDF2 (600,000 iterations) + AES-GCM 256-bit encryption and never uploads them to a server.
+      <strong>Information only — not legal advice.</strong> Laws and procedures vary by jurisdiction. SafeHarbor, created by Stuthi Uppalapati, stores vault notes and files locally on your device using PBKDF2 (600,000 iterations) + AES-GCM 256-bit encryption and never uploads them to a server.
     </div>
 
     <nav>
@@ -528,9 +568,9 @@
       <div class="panel">
         <div class="rule-bar"></div>
         <h2 id="aidHeading">Pro Bono &amp; Low-Cost Legal Aid Directory</h2>
-        <p class="muted" id="aidMeta">Loading directory...</p>
+        <p class="muted" id="aidMeta">Tap any directory card to view more details, tips, and links.</p>
         <div class="filters">
-          <input type="text" id="aidSearch" placeholder="Search organization, city, or topic..." />
+          <input type="text" id="aidSearch" placeholder="Search organization, state, or topic..." />
           <select id="aidState">
             <option value="">All States / Regions</option>
           </select>
@@ -538,7 +578,7 @@
             <option value="">All Legal Topics</option>
           </select>
         </div>
-        <div id="aidOutput">Loading...</div>
+        <div id="aidOutput"></div>
       </div>
     </section>
 
@@ -546,15 +586,9 @@
       <div class="panel">
         <div class="rule-bar"></div>
         <h2 id="stateHeading">Resources by State</h2>
-        <p class="muted">Select a state or view nationwide starting points across free legal aid, housing, immigration, family law, and employment.</p>
-        <label for="statePicker">Choose State</label>
-        <select id="statePicker">
-          <option value="Nationwide">Nationwide (All States)</option>
-          <option value="Texas">Texas</option>
-          <option value="California">California</option>
-          <option value="New York">New York</option>
-          <option value="Florida">Florida</option>
-        </select>
+        <p class="muted">Select any state or territory to view legal aid portals, court self-help links, and click each topic card for more detail.</p>
+        <label for="statePicker">Choose State or Territory</label>
+        <select id="statePicker"></select>
         <div id="stateOutput"></div>
       </div>
     </section>
@@ -563,14 +597,14 @@
       <div class="panel">
         <div class="rule-bar"></div>
         <h2 id="policyHeading">Legislation &amp; Policy Tracker</h2>
-        <p class="muted" id="policyMeta">Loading updates...</p>
+        <p class="muted" id="policyMeta">Tap any item to expand details on who may be affected and official sources.</p>
         <div class="filters">
           <input type="text" id="policySearch" placeholder="Search bills, rules, or impact summaries..." />
           <select id="policyStatus">
             <option value="">All Statuses</option>
           </select>
         </div>
-        <div id="policyOutput">Loading...</div>
+        <div id="policyOutput"></div>
       </div>
     </section>
 
@@ -578,30 +612,95 @@
       <div class="panel">
         <div class="rule-bar"></div>
         <h2 id="rightsHeading">Know Your Rights Library</h2>
-        <p class="muted">Plain-language starting points. Rules and deadlines vary by jurisdiction, court, and agency—confirm current requirements with qualified legal aid.</p>
+        <p class="muted">Tap any topic below to expand practical checklists, reminders, and links. Rules vary by jurisdiction—confirm current rules with qualified legal aid.</p>
 
         <div class="entry">
-          <span class="pill">Basics</span>
-          <h3 style="margin:0.35rem 0 0.25rem; font-size:1rem;">Understanding Your Legal Rights &amp; Jurisdiction</h3>
-          <p style="margin:0;">Legal rules depend on where you live, which court or agency is involved, and your specific circumstances. Keep copies of notices, dates, and receipts together.</p>
+          <div class="entry-head" data-toggle-detail="r1">
+            <div>
+              <span class="pill">Basics</span>
+              <h3>Understanding Your Legal Rights &amp; Jurisdiction</h3>
+              <p class="muted" style="margin:0;">Legal rules depend on where you live, which court or agency is involved, and your situation.</p>
+            </div>
+            <span class="expand-tag" id="tag-r1">More Info</span>
+          </div>
+          <div class="details-box hidden" id="r1">
+            <ul>
+              <li>Identify the state, county, or federal agency handling the matter—deadlines and forms differ by location.</li>
+              <li>Keep a dated timeline of letters, emails, receipts, and phone calls.</li>
+              <li>Explore state-by-state guides on <a href="https://www.lawhelp.org/" target="_blank" rel="noopener noreferrer">LawHelp.org</a>.</li>
+            </ul>
+          </div>
         </div>
 
         <div class="entry">
-          <span class="pill">Court &amp; Notices</span>
-          <h3 style="margin:0.35rem 0 0.25rem; font-size:1rem;">What to Expect in Court &amp; Reading Court Papers</h3>
-          <p style="margin:0;">Notices often list response deadlines, hearing dates, and case numbers. Review mail promptly so deadlines are not missed.</p>
+          <div class="entry-head" data-toggle-detail="r2">
+            <div>
+              <span class="pill">Court &amp; Notices</span>
+              <h3>What to Expect in Court &amp; Reading Court Papers</h3>
+              <p class="muted" style="margin:0;">Notices often list response deadlines, hearing dates, and case numbers.</p>
+            </div>
+            <span class="expand-tag" id="tag-r2">More Info</span>
+          </div>
+          <div class="details-box hidden" id="r2">
+            <ul>
+              <li>Highlight every deadline and hearing date as soon as you open a notice.</li>
+              <li>Bring photo ID, your case number, and copies of papers you received or filed.</li>
+              <li>Court clerks and self-help centers can explain court procedures and public forms, but cannot give legal advice.</li>
+            </ul>
+          </div>
         </div>
 
         <div class="entry">
-          <span class="pill">Representation</span>
-          <h3 style="margin:0.35rem 0 0.25rem; font-size:1rem;">Finding Legitimate Legal Aid &amp; Avoiding Scams</h3>
-          <p style="margin:0;">Check legal aid listings through recognized bar or legal aid directories. Be cautious of anyone promising guaranteed outcomes or requesting unusual payments outside official channels.</p>
+          <div class="entry-head" data-toggle-detail="r3">
+            <div>
+              <span class="pill">Representation</span>
+              <h3>Finding Legitimate Legal Aid &amp; Avoiding Scams</h3>
+              <p class="muted" style="margin:0;">Use recognized legal aid directories and watch out for misleading promises.</p>
+            </div>
+            <span class="expand-tag" id="tag-r3">More Info</span>
+          </div>
+          <div class="details-box hidden" id="r3">
+            <ul>
+              <li>Look up civil legal aid through <a href="https://www.lsc.gov/" target="_blank" rel="noopener noreferrer">Legal Services Corporation (LSC)</a> or your state's legal aid portal.</li>
+              <li>Be cautious of anyone guaranteeing a case outcome or asking for unusual payments outside official channels.</li>
+              <li>Ask upfront about eligibility limits, services offered, and whether a consultation is free or low-cost.</li>
+            </ul>
+          </div>
         </div>
 
         <div class="entry">
-          <span class="pill">Terminology</span>
-          <h3 style="margin:0.35rem 0 0.25rem; font-size:1rem;">Understanding Common Legal &amp; Policy Terms</h3>
-          <p style="margin:0;">A <strong>bill</strong> is proposed legislation that is not law unless passed and enacted. Agencies issue <strong>proposed rules</strong> and <strong>final rules</strong>, while <strong>court decisions</strong> interpret how laws and rules apply.</p>
+          <div class="entry-head" data-toggle-detail="r4">
+            <div>
+              <span class="pill">Housing &amp; Consumer</span>
+              <h3>Tenants, Debt Collection &amp; Official Agencies</h3>
+              <p class="muted" style="margin:0;">Keep written records for housing, credit, and debt notices and use official agency portals.</p>
+            </div>
+            <span class="expand-tag" id="tag-r4">More Info</span>
+          </div>
+          <div class="details-box hidden" id="r4">
+            <ul>
+              <li>Save leases, rent receipts, repair requests, and written notices in a safe place.</li>
+              <li>Review official consumer information and complaint channels on <a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a> and <a href="https://www.usa.gov/" target="_blank" rel="noopener noreferrer">USA.gov</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head" data-toggle-detail="r5">
+            <div>
+              <span class="pill">Terminology</span>
+              <h3>Understanding Common Legal &amp; Policy Terms</h3>
+              <p class="muted" style="margin:0;">Plain-language definitions for bills, regulations, and court rulings.</p>
+            </div>
+            <span class="expand-tag" id="tag-r5">More Info</span>
+          </div>
+          <div class="details-box hidden" id="r5">
+            <ul>
+              <li><strong>Bill:</strong> Proposed legislation that has not become law unless passed and enacted.</li>
+              <li><strong>Proposed / Final Rule:</strong> A regulation issued by an agency after public notice and comment procedures.</li>
+              <li><strong>Court Decision:</strong> A ruling by a judge or court explaining how laws or rules apply to a dispute.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -632,21 +731,55 @@
       <div class="panel">
         <div class="rule-bar"></div>
         <h2 id="secHeading">Privacy, Security &amp; Storage Transparency</h2>
-        <p class="muted">How SafeHarbor handles data and what to keep in mind before storing sensitive records.</p>
+        <p class="muted">Tap any section below to view expanded notes on local storage, encryption, and data removal.</p>
 
         <div class="entry">
-          <h3 style="margin:0 0 0.25rem; font-size:1rem;">Where Data Lives &amp; Browser Storage Limits</h3>
-          <p style="margin:0;">Vault entries, encrypted files, and checklist progress live in local browser storage on this device. Clearing browser site data, using private browsing, or losing the device can wipe local storage unless you keep an exported backup.</p>
+          <div class="entry-head" data-toggle-detail="s1">
+            <div>
+              <h3>Where Data Lives &amp; Browser Storage Limits</h3>
+              <p class="muted" style="margin:0;">Local browser storage stays on this device unless you export a backup.</p>
+            </div>
+            <span class="expand-tag" id="tag-s1">More Info</span>
+          </div>
+          <div class="details-box hidden" id="s1">
+            <ul>
+              <li>Vault notes, encrypted files, and checklist progress are stored in local browser storage on this device.</li>
+              <li>Clearing browser site data, using private browsing, or losing the device can erase local data if you do not keep a backup.</li>
+              <li>Use <strong>Export Backup</strong> inside an unlocked vault to save an encrypted JSON backup file.</li>
+            </ul>
+          </div>
         </div>
 
         <div class="entry">
-          <h3 style="margin:0 0 0.25rem; font-size:1rem;">Encryption &amp; Forgotten Passphrases</h3>
-          <p style="margin:0;">SafeHarbor uses PBKDF2-HMAC-SHA256 (600,000 iterations) and AES-GCM 256-bit encryption. There is no password recovery server: if you forget your passphrase, encrypted vault data cannot be unlocked. Device hygiene and independent security review also matter for sensitive records.</p>
+          <div class="entry-head" data-toggle-detail="s2">
+            <div>
+              <h3>Encryption &amp; Forgotten Passphrases</h3>
+              <p class="muted" style="margin:0;">PBKDF2-HMAC-SHA256 (600,000 iterations) + AES-GCM 256-bit encryption.</p>
+            </div>
+            <span class="expand-tag" id="tag-s2">More Info</span>
+          </div>
+          <div class="details-box hidden" id="s2">
+            <ul>
+              <li>Each vault derives its encryption key locally using PBKDF2-HMAC-SHA256 (600,000 iterations) with a random salt and AES-GCM 256-bit encryption.</li>
+              <li>There is no password reset or recovery server—if you forget your passphrase, encrypted vault data cannot be unlocked.</li>
+            </ul>
+          </div>
         </div>
 
         <div class="entry">
-          <h3 style="margin:0 0 0.25rem; font-size:1rem;">Deleting Vault Data</h3>
-          <p style="margin:0;">You can remove individual notes or files inside an unlocked vault, delete a vault in the Vaults tab, or clear site data in your browser settings.</p>
+          <div class="entry-head" data-toggle-detail="s3">
+            <div>
+              <h3>Deleting Vault Data</h3>
+              <p class="muted" style="margin:0;">Remove single entries, whole vaults, or browser site data.</p>
+            </div>
+            <span class="expand-tag" id="tag-s3">More Info</span>
+          </div>
+          <div class="details-box hidden" id="s3">
+            <ul>
+              <li>Delete individual notes or files inside an unlocked vault.</li>
+              <li>Remove a vault from the Vaults tab or clear site data in your browser settings.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -655,22 +788,22 @@
       <div class="panel">
         <div class="rule-bar"></div>
         <h2 id="aboutHeading">About SafeHarbor</h2>
-        <p class="muted">Who SafeHarbor is built for, how sources are gathered, and how to use it safely.</p>
+        <p class="muted">Created by Stuthi Uppalapati • Information and resource organization tool.</p>
 
         <div class="entry">
-          <h3 style="margin:0 0 0.25rem; font-size:1rem;">Who SafeHarbor Serves</h3>
-          <p style="margin:0;">SafeHarbor is designed for individuals, tenants, workers, and families looking for a single place to keep personal notes/records organized, find low-cost or pro bono legal aid directories, prepare appointment checklists, and follow public policy updates.</p>
+          <h3 style="margin:0 0 0.25rem; font-size:1rem;">Created by Stuthi Uppalapati</h3>
+          <p style="margin:0;">SafeHarbor was created by <strong>Stuthi Uppalapati</strong> to bring personal encrypted document vaults, legal aid directories, state resource links, appointment checklists, and policy/rights information together in one accessible place.</p>
         </div>
 
         <div class="entry">
           <h3 style="margin:0 0 0.25rem; font-size:1rem;">Sources &amp; Verification</h3>
-          <p style="margin:0;">Directory listings and policy tracker items point to public directories and official government or legal aid sources. Always verify current eligibility, rules, and deadlines directly with a qualified legal aid provider or official agency.</p>
+          <p style="margin:0;">Directory listings, state self-help links, and policy tracker items point to public directories and official sources (<a href="https://www.lawhelp.org/" target="_blank" rel="noopener noreferrer">LawHelp.org</a>, <a href="https://www.lsc.gov/" target="_blank" rel="noopener noreferrer">LSC</a>, <a href="https://www.consumerfinance.gov/" target="_blank" rel="noopener noreferrer">CFPB</a>, and <a href="https://www.usa.gov/" target="_blank" rel="noopener noreferrer">USA.gov</a>). Always verify current rules, eligibility, and deadlines directly with a qualified legal aid provider or official agency.</p>
         </div>
       </div>
     </section>
 
     <footer id="footText">
-      SafeHarbor — Your documents. Your rights. Your resources.
+      SafeHarbor — Created by Stuthi Uppalapati • Your documents. Your rights. Your resources.
     </footer>
   </main>
 
@@ -688,53 +821,180 @@
       { id: "c-info", category: "Important Contacts", text: "Trusted contacts and legal aid phone numbers", done: false }
     ];
 
-    const STATE_GUIDES = {
-      Nationwide: {
-        summary: "General starting points across U.S. jurisdictions. Confirm local court and agency rules.",
-        topics: [
-          { tag: "Free Legal Aid", text: "LawHelp.org connects users to civil legal aid and self-help guides by state." },
-          { tag: "Housing", text: "Check local legal aid housing units and court self-help centers before eviction or lease hearings." },
-          { tag: "Immigration", text: "Look for accredited representatives or nonprofit legal services rather than unverified notarios." },
-          { tag: "Family & Employment", text: "State court self-help portals and state labor/workforce agencies outline filing steps and deadlines." }
-        ]
+    const ALL_STATES = [
+      { name: "Nationwide", portal: "https://www.lawhelp.org/", portalLabel: "LawHelp.org National Directory", courtPortal: "https://www.usa.gov/", courtLabel: "USA.gov Official Portal", summary: "Nationwide starting points across U.S. jurisdictions. Confirm local court and agency rules.", tips: ["Check your specific state and county court rules before filing or responding.", "Keep copies of official letters, receipts, and dates in one organized place."] },
+      { name: "Alabama", portal: "https://www.alabamalegalhelp.org/", portalLabel: "Alabama Legal Help", courtPortal: "https://www.alacourt.gov/", courtLabel: "Alabama Courts", summary: "Statewide civil legal guides and court information across Alabama.", tips: ["Review Alabama Legal Help for civil legal guides and eligibility details.", "Check Alacourt for official court schedules and public court information."] },
+      { name: "Alaska", portal: "https://alaskalawhelp.org/", portalLabel: "AlaskaLawHelp", courtPortal: "https://courts.alaska.gov/shc/representing-yourself.htm", courtLabel: "Alaska Court System Self-Help", summary: "Alaska legal guides, housing/family resources, and court self-help links.", tips: ["Use AlaskaLawHelp for plain-language guides on housing, family, and consumer topics.", "Check the Alaska Court System self-help page for forms and procedures."] },
+      { name: "Arizona", portal: "https://www.azlawhelp.org/", portalLabel: "AZLawHelp", courtPortal: "https://www.azcourts.gov/selfservicecenter", courtLabel: "Arizona Judicial Branch Self-Service", summary: "Arizona legal topics, forms, and self-service court resources.", tips: ["Search AZLawHelp by county and topic for local legal aid programs.", "Check Arizona Judicial Branch self-service guides for filing instructions."] },
+      { name: "Arkansas", portal: "https://www.arlegalservices.org/", portalLabel: "Arkansas Legal Services", courtPortal: "https://courts.arkansas.gov/directories/resources", courtLabel: "Arkansas Judiciary Resources", summary: "Civil legal aid information and court resources in Arkansas.", tips: ["Contact Arkansas Legal Services to check civil legal aid eligibility.", "Verify local court contact details through Arkansas Judiciary directories."] },
+      { name: "California", portal: "https://www.lawhelpca.org/", portalLabel: "LawHelpCA", courtPortal: "https://www.courts.ca.gov/selfhelp.htm", courtLabel: "California Courts Self-Help", summary: "California regional legal aid directory, housing guides, and court self-help.", tips: ["Check LawHelpCA to find regional legal aid offices and tenant resources.", "Review California Courts Self-Help for step-by-step court instructions and deadlines."] },
+      { name: "Colorado", portal: "https://lawhelp.coloradolegalservices.org/", portalLabel: "Colorado Legal Services Help", courtPortal: "https://www.courts.state.co.us/Forms/Index.cfm", courtLabel: "Colorado Courts Forms & Self-Help", summary: "Colorado legal aid guides, forms, and judicial branch resources.", tips: ["Check Colorado Legal Services guides for housing, family, and public benefits.", "Use Colorado Courts forms and instructions to confirm local filing rules."] },
+      { name: "Connecticut", portal: "https://ctlawhelp.org/", portalLabel: "CTLawHelp", courtPortal: "https://www.jud.ct.gov/selfhelp.htm", courtLabel: "Connecticut Judicial Branch Self-Help", summary: "Connecticut legal topics, self-help guides, and court service links.", tips: ["Browse CTLawHelp for plain-language articles on housing and consumer rights.", "Check Connecticut Judicial Branch self-help pages for court service centers."] },
+      { name: "Delaware", portal: "https://www.declasi.org/", portalLabel: "Delaware Community Legal Aid", courtPortal: "https://courts.delaware.gov/help/index.aspx", courtLabel: "Delaware Courts Help", summary: "Delaware civil legal assistance and court help resources.", tips: ["Check Community Legal Aid Society, Inc. (CLASI) for Delaware civil legal programs.", "Review Delaware Courts help resources for county court locations and rules."] },
+      { name: "District of Columbia", portal: "https://www.lawhelp.org/DC/", portalLabel: "LawHelp.org DC", courtPortal: "https://www.dccourts.gov/services/family-matters/self-help-center", courtLabel: "D.C. Courts Self-Help", summary: "District of Columbia legal aid directory and court self-help center.", tips: ["Use LawHelp.org DC to browse D.C. legal service providers and guides.", "Check D.C. Courts self-help resources for filing steps and clinic schedules."] },
+      { name: "Florida", portal: "https://www.floridalawhelp.org/", portalLabel: "FloridaLawHelp", courtPortal: "https://www.flcourts.org/", courtLabel: "Florida Courts", summary: "Florida statewide legal aid guides, tenant/family info, and court links.", tips: ["Search FloridaLawHelp for regional legal aid offices and topic guides.", "Check Florida Courts for statewide court links and local circuit information."] },
+      { name: "Georgia", portal: "https://www.georgialegalaid.org/", portalLabel: "Georgia Legal Aid", courtPortal: "https://www.georgiacourts.gov/", courtLabel: "Georgia Courts", summary: "Georgia civil legal aid resources and court system information.", tips: ["Check Georgia Legal Aid for guides on housing, family law, and benefits.", "Verify local court procedures through Georgia Courts."] },
+      { name: "Hawaii", portal: "https://www.lawhelp.org/hi/", portalLabel: "LawHelp.org Hawaii", courtPortal: "https://www.courts.state.hi.us/self-help/help", courtLabel: "Hawaii State Judiciary Self-Help", summary: "Hawaii legal help directory and judiciary self-help resources.", tips: ["Check LawHelp.org Hawaii and Hawaii State Judiciary self-help guides.", "Confirm island-specific court rules and hearing dates early."] },
+      { name: "Idaho", portal: "https://www.idaholegalaid.org/", portalLabel: "Idaho Legal Aid Services", courtPortal: "https://isc.idaho.gov/", courtLabel: "Idaho Supreme Court", summary: "Idaho civil legal aid guides and court resources.", tips: ["Review Idaho Legal Aid Services for civil legal guides and intake details.", "Check Idaho Supreme Court resources for court forms and information."] },
+      { name: "Illinois", portal: "https://www.illinoislegalaid.org/", portalLabel: "Illinois Legal Aid Online", courtPortal: "https://www.illinoiscourts.gov/", courtLabel: "Illinois Courts", summary: "Illinois plain-language legal guides, forms, and court information.", tips: ["Use Illinois Legal Aid Online for guided interviews, articles, and aid referrals.", "Check Illinois Courts for standardized statewide court forms and updates."] },
+      { name: "Indiana", portal: "https://www.indianalegalservices.org/", portalLabel: "Indiana Legal Services", courtPortal: "https://www.in.gov/judiciary/selfservice/index.htm", courtLabel: "Indiana Judiciary Self-Service", summary: "Indiana civil legal help and judiciary self-service tools.", tips: ["Check Indiana Legal Services for civil legal aid programs and guides.", "Review Indiana Judiciary self-service resources for court procedures."] },
+      { name: "Iowa", portal: "https://www.iowalegalaid.org/", portalLabel: "Iowa Legal Aid", courtPortal: "https://www.iowacourts.gov/for-the-public/representing-yourself/", courtLabel: "Iowa Courts Representing Yourself", summary: "Iowa legal aid resources and self-represented court guidance.", tips: ["Visit Iowa Legal Aid for topic guides and legal aid information.", "Check Iowa Courts guidance for self-represented litigants."] },
+      { name: "Kansas", portal: "https://www.kansaslegalservices.org/", portalLabel: "Kansas Legal Services", courtPortal: "https://www.kscourts.org/", courtLabel: "Kansas Judicial Branch", summary: "Kansas legal assistance and judicial branch resources.", tips: ["Check Kansas Legal Services for civil legal guides and assistance.", "Review Kansas Judicial Branch resources for court information."] },
+      { name: "Kentucky", portal: "https://kyjustice.org/", portalLabel: "Kentucky Justice", courtPortal: "https://www.kycourts.gov/", courtLabel: "Kentucky Court of Justice", summary: "Kentucky legal aid information and court of justice resources.", tips: ["Check Kentucky Justice for legal aid resources and guides.", "Verify court details through Kentucky Court of Justice."] },
+      { name: "Louisiana", portal: "https://louisianalawhelp.org/", portalLabel: "LouisianaLawHelp", courtPortal: "https://www.lasc.org/", courtLabel: "Louisiana Supreme Court", summary: "Louisiana civil legal guides and court resources.", tips: ["Search LouisianaLawHelp for legal guides and parish-level resources.", "Check Louisiana Supreme Court links for court information."] },
+      { name: "Maine", portal: "https://ptla.org/", portalLabel: "Pine Tree Legal Assistance", courtPortal: "https://www.courts.maine.gov/citizen_help/represent_self.html", courtLabel: "Maine Judicial Branch Self-Help", summary: "Maine legal assistance and court self-help guidance.", tips: ["Check Pine Tree Legal Assistance for Maine civil legal guides and aid.", "Review Maine Judicial Branch self-help pages for court instructions."] },
+      { name: "Maryland", portal: "https://www.peoples-law.org/", portalLabel: "People's Law Library of Maryland", courtPortal: "https://mdcourts.gov/selfhelp", courtLabel: "Maryland Courts Self-Help", summary: "Maryland legal library, court help centers, and self-help guides.", tips: ["Browse People's Law Library of Maryland for plain-language legal topics.", "Check Maryland Courts Self-Help for court help centers and forms."] },
+      { name: "Massachusetts", portal: "https://www.masslegalhelp.org/", portalLabel: "MassLegalHelp", courtPortal: "https://www.mass.gov/topics/courts-self-help-center", courtLabel: "Massachusetts Courts Self-Help", summary: "Massachusetts plain-language legal guides and court self-help centers.", tips: ["Use MassLegalHelp for housing, family, benefits, and consumer guides.", "Check Massachusetts Courts Self-Help Centers for local court assistance."] },
+      { name: "Michigan", portal: "https://michiganlegalhelp.org/", portalLabel: "Michigan Legal Help", courtPortal: "https://www.courts.michigan.gov/", courtLabel: "Michigan Courts", summary: "Michigan self-help tools, checklists, and court resources.", tips: ["Explore Michigan Legal Help for step-by-step toolkits and checklists.", "Check Michigan Courts for official court resources and rules."] },
+      { name: "Minnesota", portal: "https://www.lawhelpmn.org/", portalLabel: "LawHelpMN", courtPortal: "https://www.mncourts.gov/Help-Topics/Self-Help-Centers.aspx", courtLabel: "Minnesota Courts Self-Help", summary: "Minnesota legal guides and court self-help centers.", tips: ["Search LawHelpMN for legal topics, fact sheets, and aid providers.", "Check Minnesota Courts Self-Help Centers for court guidance."] },
+      { name: "Mississippi", portal: "https://www.mslegalservices.org/", portalLabel: "Mississippi Legal Services", courtPortal: "https://courts.ms.gov/", courtLabel: "State of Mississippi Judiciary", summary: "Mississippi legal services information and court links.", tips: ["Check Mississippi Legal Services for civil legal aid guides and contacts.", "Review State of Mississippi Judiciary for court information."] },
+      { name: "Missouri", portal: "https://www.lsmo.org/", portalLabel: "Legal Services of Missouri", courtPortal: "https://www.courts.mo.gov/", courtLabel: "Missouri Courts", summary: "Missouri civil legal services and court resources.", tips: ["Check Legal Services of Missouri for civil legal assistance and guides.", "Verify court details through Missouri Courts."] },
+      { name: "Montana", portal: "https://www.montanalawhelp.org/", portalLabel: "MontanaLawHelp", courtPortal: "https://courts.mt.gov/selfhelp", courtLabel: "Montana Courts Self-Help", summary: "Montana legal guides and judicial branch self-help.", tips: ["Browse MontanaLawHelp for legal information and local programs.", "Check Montana Courts Self-Help for forms and instructions."] },
+      { name: "Nebraska", portal: "https://www.legalaidofnebraska.org/", portalLabel: "Legal Aid of Nebraska", courtPortal: "https://supremecourt.nebraska.gov/self-help", courtLabel: "Nebraska Judicial Branch Self-Help", summary: "Nebraska civil legal aid and court self-help resources.", tips: ["Check Legal Aid of Nebraska for civil legal help and resources.", "Review Nebraska Judicial Branch self-help links for court procedures."] },
+      { name: "Nevada", portal: "https://nevadalawhelp.org/", portalLabel: "Nevada Legal Help", courtPortal: "https://nvcourts.gov/", courtLabel: "Nevada Courts", summary: "Nevada legal help guides and court system resources.", tips: ["Use Nevada Legal Help for plain-language guides and local assistance.", "Check Nevada Courts for court system information and links."] },
+      { name: "New Hampshire", portal: "https://www.nhlegalaid.org/", portalLabel: "NH Legal Aid", courtPortal: "https://www.courts.nh.gov/self-help", courtLabel: "New Hampshire Judicial Branch Self-Help", summary: "New Hampshire legal aid and court self-help guides.", tips: ["Check NH Legal Aid for civil legal resources and eligibility info.", "Review New Hampshire Judicial Branch self-help resources."] },
+      { name: "New Jersey", portal: "https://www.lsnjlaw.org/", portalLabel: "Legal Services of New Jersey", courtPortal: "https://www.njcourts.gov/self-help", courtLabel: "New Jersey Courts Self-Help", summary: "New Jersey civil legal library and court self-help resources.", tips: ["Browse Legal Services of New Jersey for consumer, housing, and family guides.", "Check New Jersey Courts Self-Help for court procedures and forms."] },
+      { name: "New Mexico", portal: "https://www.newmexicolegalaid.org/", portalLabel: "New Mexico Legal Aid", courtPortal: "https://www.nmcourts.gov/", courtLabel: "New Mexico Courts", summary: "New Mexico legal aid information and court resources.", tips: ["Check New Mexico Legal Aid for civil legal services and guides.", "Review New Mexico Courts for court information."] },
+      { name: "New York", portal: "https://www.lawhelpny.org/", portalLabel: "LawHelpNY", courtPortal: "https://ww2.nycourts.gov/courthelp/index.shtml", courtLabel: "NY Courts CourtHelp", summary: "New York legal aid directory, housing/family guides, and CourtHelp.", tips: ["Search LawHelpNY by borough/county and legal topic.", "Check NY Courts CourtHelp for plain-language court guides."] },
+      { name: "North Carolina", portal: "https://www.lawhelpnc.org/", portalLabel: "LawHelpNC", courtPortal: "https://www.nccourts.gov/", courtLabel: "North Carolina Judicial Branch", summary: "North Carolina legal guides and judicial branch resources.", tips: ["Browse LawHelpNC for legal guides and civil legal aid details.", "Check North Carolina Judicial Branch for court information."] },
+      { name: "North Dakota", portal: "https://www.legalassist.org/", portalLabel: "Legal Services of North Dakota", courtPortal: "https://www.ndcourts.gov/ndlshc/", courtLabel: "North Dakota Legal Self Help Center", summary: "North Dakota legal assistance and court self-help center.", tips: ["Check Legal Services of North Dakota for civil legal assistance.", "Review North Dakota Legal Self Help Center resources."] },
+      { name: "Ohio", portal: "https://ohiolegalhelp.org/", portalLabel: "Ohio Legal Help", courtPortal: "https://www.supremecourt.ohio.gov/", courtLabel: "Supreme Court of Ohio", summary: "Ohio step-by-step legal guides, forms, and court links.", tips: ["Use Ohio Legal Help for guided information, checklists, and aid links.", "Check Supreme Court of Ohio for judicial resources."] },
+      { name: "Oklahoma", portal: "https://oklaw.org/", portalLabel: "Oklahoma Legal Aid (OKLaw)", courtPortal: "https://www.oscn.net/", courtLabel: "Oklahoma State Courts Network", summary: "Oklahoma legal information and state court resources.", tips: ["Browse OKLaw for legal guides and Oklahoma legal aid links.", "Check Oklahoma State Courts Network for court resources."] },
+      { name: "Oregon", portal: "https://oregonlawhelp.org/", portalLabel: "OregonLawHelp", courtPortal: "https://www.courts.oregon.gov/help/Pages/default.aspx", courtLabel: "Oregon Judicial Department Help", summary: "Oregon legal aid guides and judicial department help.", tips: ["Search OregonLawHelp for legal topics and regional aid programs.", "Check Oregon Judicial Department help pages for court guidance."] },
+      { name: "Pennsylvania", portal: "https://www.palawhelp.org/", portalLabel: "PALawHelp", courtPortal: "https://www.pacourts.us/learn/representing-yourself", courtLabel: "Pennsylvania Courts Representing Yourself", summary: "Pennsylvania civil legal guides and court self-representation info.", tips: ["Browse PALawHelp for civil legal topics and legal aid directories.", "Check Pennsylvania Courts guidance for self-represented parties."] },
+      { name: "Puerto Rico", portal: "https://ayudalegalpr.org/", portalLabel: "Ayuda Legal Puerto Rico", courtPortal: "https://poderjudicial.pr/", courtLabel: "Poder Judicial de Puerto Rico", summary: "Puerto Rico legal guides and judicial branch resources.", tips: ["Check Ayuda Legal Puerto Rico for legal guides and community resources.", "Review Poder Judicial de Puerto Rico for court resources."] },
+      { name: "Rhode Island", portal: "https://www.helprilaw.org/", portalLabel: "HelpRILaw", courtPortal: "https://www.courts.ri.gov/Courts/Pages/default.aspx", courtLabel: "Rhode Island Judiciary", summary: "Rhode Island legal aid information and judiciary links.", tips: ["Check HelpRILaw for civil legal aid information in Rhode Island.", "Review Rhode Island Judiciary links for court details."] },
+      { name: "South Carolina", portal: "https://www.lawhelp.org/sc", portalLabel: "LawHelp.org South Carolina", courtPortal: "https://www.sccourts.org/", courtLabel: "South Carolina Judicial Department", summary: "South Carolina legal aid information and court resources.", tips: ["Check LawHelp.org South Carolina for legal guides and aid links.", "Review South Carolina Judicial Department for court information."] },
+      { name: "South Dakota", portal: "https://www.dpls.org/", portalLabel: "Disability Rights / Legal Aid SD", courtPortal: "https://ujs.sd.gov/", courtLabel: "South Dakota Unified Judicial System", summary: "South Dakota legal aid links and unified judicial system resources.", tips: ["Check South Dakota legal aid links and Unified Judicial System guides.", "Confirm local court dates and filing instructions early."] },
+      { name: "Tennessee", portal: "https://www.tnjustice.org/", portalLabel: "Tennessee Legal Aid / Justice", courtPortal: "https://www.tncourts.gov/", courtLabel: "Tennessee State Courts", summary: "Tennessee civil legal information and state court resources.", tips: ["Browse Tennessee legal aid resources for civil legal information.", "Check Tennessee State Courts for court system information."] },
+      { name: "Texas", portal: "https://texaslawhelp.org/", portalLabel: "TexasLawHelp", courtPortal: "https://www.txcourts.gov/", courtLabel: "Texas Judicial Branch", summary: "Texas civil legal guides, forms, and judicial branch resources.", tips: ["Search TexasLawHelp for plain-language guides, forms, and legal aid links.", "Check Texas Judicial Branch for court rules and local court directories."] },
+      { name: "Utah", portal: "https://www.utahlegalservices.org/", portalLabel: "Utah Legal Services", courtPortal: "https://www.utcourts.gov/en/self-help.html", courtLabel: "Utah Courts Self-Help", summary: "Utah civil legal services and court self-help portal.", tips: ["Check Utah Legal Services for civil legal aid and guides.", "Use Utah Courts Self-Help for court procedures and online resources."] },
+      { name: "Vermont", portal: "https://vtlawhelp.org/", portalLabel: "VTLawHelp", courtPortal: "https://www.vermontjudiciary.org/", courtLabel: "Vermont Judiciary", summary: "Vermont legal help guides and judiciary resources.", tips: ["Browse VTLawHelp for Vermont legal information and assistance.", "Check Vermont Judiciary for court procedures and contact info."] },
+      { name: "Virginia", portal: "https://www.valegalaid.org/", portalLabel: "Virginia Legal Aid", courtPortal: "https://www.vacourts.gov/", courtLabel: "Virginia's Judicial System", summary: "Virginia civil legal aid information and court resources.", tips: ["Search Virginia Legal Aid for regional programs and topic guides.", "Check Virginia's Judicial System for court links and forms."] },
+      { name: "Washington", portal: "https://www.washingtonlawhelp.org/", portalLabel: "WashingtonLawHelp", courtPortal: "https://www.courts.wa.gov/", courtLabel: "Washington Courts", summary: "Washington legal guides, self-help tools, and court links.", tips: ["Use WashingtonLawHelp for guides, packets, and legal aid referrals.", "Check Washington Courts for court rules and resources."] },
+      { name: "West Virginia", portal: "https://www.lawv.net/", portalLabel: "Legal Aid of West Virginia", courtPortal: "https://www.courtswv.gov/", courtLabel: "West Virginia Judiciary", summary: "West Virginia legal aid resources and judiciary information.", tips: ["Check Legal Aid of West Virginia for civil legal help and guides.", "Review West Virginia Judiciary for court resources."] },
+      { name: "Wisconsin", portal: "https://www.wistatebar.org/", portalLabel: "State Bar of Wisconsin Legal Help", courtPortal: "https://www.wicourts.gov/", courtLabel: "Wisconsin Court System", summary: "Wisconsin legal help resources and court system information.", tips: ["Check legal help directories and Wisconsin Court System self-help pages.", "Verify county-specific court rules and deadlines."] },
+      { name: "Wyoming", portal: "https://www.legalhelpwy.org/", portalLabel: "Legal Aid of Wyoming", courtPortal: "https://www.courts.wyo.gov/", courtLabel: "Wyoming Judicial Branch", summary: "Wyoming legal aid information and judicial branch links.", tips: ["Check Legal Aid of Wyoming for civil legal aid resources.", "Review Wyoming Judicial Branch for court links and information."] }
+    ];
+
+    const STARTER_AID = [
+      {
+        name: "LawHelp.org National Directory",
+        state: "Nationwide",
+        location: "All U.S. States & Territories",
+        phone: "See state portal",
+        topics: ["Civil Legal Aid", "Housing", "Family", "Consumer", "Benefits"],
+        website: "https://www.lawhelp.org/",
+        lastVerified: "2026",
+        notes: ["Search by state or territory to find nonprofit legal aid and self-help guides.", "Helpful starting point when you are not sure which local office handles your topic."]
       },
-      Texas: {
-        summary: "Texas starting resources via TexasLawHelp and the State Bar of Texas.",
-        topics: [
-          { tag: "Free Legal Aid", text: "TexasLawHelp.org offers plain-language forms and guides; the State Bar of Texas lists legal access programs." },
-          { tag: "Housing", text: "Review justice court eviction procedures and local tenant/legal aid resources promptly." },
-          { tag: "Family & Employment", text: "TexasLawHelp covers family law basics; Texas Workforce Commission lists wage claim info." },
-          { tag: "Immigration", text: "Verify legal service providers through recognized legal aid or immigration legal directories." }
-        ]
+      {
+        name: "Legal Services Corporation (LSC)",
+        state: "Nationwide",
+        location: "U.S. Civil Legal Aid Network",
+        phone: "See directory",
+        topics: ["Civil Legal Aid", "Low-Income Assistance"],
+        website: "https://www.lsc.gov/",
+        lastVerified: "2026",
+        notes: ["Supports independent civil legal aid organizations across the United States.", "Eligibility and available case types depend on funding rules and local capacity."]
       },
-      California: {
-        summary: "California starting resources via LawHelpCA and California Courts self-help.",
-        topics: [
-          { tag: "Free Legal Aid", text: "LawHelpCA.org helps locate regional legal aid organizations and self-help centers." },
-          { tag: "Housing", text: "Check local tenant protections and court self-help resources for unlawful detainer timelines." },
-          { tag: "Family & Employment", text: "California Courts Self-Help provides guides on family law and civil filings." },
-          { tag: "Immigration", text: "Look for nonprofit legal services and state-recognized immigration resources." }
-        ]
+      {
+        name: "TexasLawHelp.org",
+        state: "Texas",
+        location: "Statewide, TX",
+        phone: "See website",
+        topics: ["Housing", "Family", "Court Self-Help", "Employment"],
+        website: "https://texaslawhelp.org/",
+        lastVerified: "2026",
+        notes: ["Provides plain-language guides, forms, and legal aid referrals in Texas.", "Always double-check local county court rules and filing deadlines."]
       },
-      "New York": {
-        summary: "New York starting resources via LawHelpNY and NY CourtHelp.",
-        topics: [
-          { tag: "Free Legal Aid", text: "LawHelpNY.org lists legal aid providers and self-help guides across New York." },
-          { tag: "Housing", text: "Housing court rules and local legal services vary by borough/county—check dates carefully." },
-          { tag: "Family & Employment", text: "NY CourtHelp and state labor resources outline procedures and eligibility." },
-          { tag: "Immigration", text: "Check nonprofit immigration legal providers listed on LawHelpNY." }
-        ]
+      {
+        name: "LawHelpCA.org",
+        state: "California",
+        location: "Statewide, CA",
+        phone: "See website",
+        topics: ["Housing", "Court Self-Help", "Family", "Consumer"],
+        website: "https://www.lawhelpca.org/",
+        lastVerified: "2026",
+        notes: ["Connects residents to legal aid programs and self-help information across California.", "Useful for tenant, consumer, and court procedure questions."]
       },
-      Florida: {
-        summary: "Florida starting resources via FloridaLawHelp and local legal aid societies.",
-        topics: [
-          { tag: "Free Legal Aid", text: "FloridaLawHelp.org provides legal information and connects to regional legal aid." },
-          { tag: "Housing", text: "Review county court landlord/tenant procedures and local legal aid availability." },
-          { tag: "Family & Employment", text: "Check circuit court self-help resources and state/federal labor guidance." },
-          { tag: "Immigration", text: "Confirm nonprofit or accredited assistance before submitting applications." }
-        ]
+      {
+        name: "LawHelpNY.org",
+        state: "New York",
+        location: "Statewide, NY",
+        phone: "See website",
+        topics: ["Housing", "Family", "Immigration", "Benefits"],
+        website: "https://www.lawhelpny.org/",
+        lastVerified: "2026",
+        notes: ["Lists legal aid providers, fact sheets, and guides across New York State.", "Check borough or county rules for local court and housing matters."]
+      },
+      {
+        name: "FloridaLawHelp.org",
+        state: "Florida",
+        location: "Statewide, FL",
+        phone: "See website",
+        topics: ["Housing", "Family", "Consumer", "Benefits"],
+        website: "https://www.floridalawhelp.org/",
+        lastVerified: "2026",
+        notes: ["Offers statewide legal information and connections to regional Florida legal aid.", "Verify local county court instructions and deadlines carefully."]
+      },
+      {
+        name: "Illinois Legal Aid Online",
+        state: "Illinois",
+        location: "Statewide, IL",
+        phone: "See website",
+        topics: ["Housing", "Family", "Court Self-Help", "Consumer"],
+        website: "https://www.illinoislegalaid.org/",
+        lastVerified: "2026",
+        notes: ["Provides plain-language legal guides, forms, and legal aid links across Illinois.", "Helpful for understanding civil court steps and document preparation."]
+      },
+      {
+        name: "Michigan Legal Help",
+        state: "Michigan",
+        location: "Statewide, MI",
+        phone: "See website",
+        topics: ["Court Self-Help", "Housing", "Family"],
+        website: "https://michiganlegalhelp.org/",
+        lastVerified: "2026",
+        notes: ["Features checklists, articles, and court self-help guidance for Michigan residents.", "Confirm specific court or referee hearing instructions on your notice."]
       }
-    };
+    ];
+
+    const STARTER_POLICIES = [
+      {
+        title: "Consumer Financial Protection Bureau (CFPB) Consumer Guidance & Complaints",
+        status: "Federal Agency",
+        date: "2026",
+        sourceName: "Consumer Financial Protection Bureau",
+        summary: "Official federal consumer financial information, supervision updates, and complaint submission channels for banks, lenders, credit reporting, and debt collectors.",
+        whoAffected: "Consumers, borrowers, renters, and households reviewing financial or credit notices.",
+        effectiveInfo: "Ongoing federal guidance and complaint intake via CFPB.",
+        url: "https://www.consumerfinance.gov/",
+        details: ["Keep copies of account statements, letters, and payment confirmations before submitting any complaint.", "Check official CFPB pages for current rules and consumer guides."]
+      },
+      {
+        title: "USA.gov Official Benefits, Rights & Government Services Directory",
+        status: "Federal Guide",
+        date: "2026",
+        sourceName: "USA.gov",
+        summary: "Centralized federal portal linking to official agencies, benefit programs, consumer protections, and state/local government directories.",
+        whoAffected: "Individuals and families looking up verified federal or state agency rules.",
+        effectiveInfo: "Continuously maintained official directory.",
+        url: "https://www.usa.gov/",
+        details: ["Use .gov links to verify program eligibility, official forms, and agency contact channels.", "Check deadlines and documentation lists directly with the administering agency."]
+      },
+      {
+        title: "LawHelp Statewide Civil Legal Information & Self-Help Portals",
+        status: "Statewide Aid",
+        date: "2026",
+        sourceName: "LawHelp.org",
+        summary: "State-by-state guides explaining civil procedures, court forms, fee waiver basics, and local nonprofit legal aid eligibility rules.",
+        whoAffected: "Self-represented individuals and income-eligible residents across U.S. states and territories.",
+        effectiveInfo: "Updated by state legal aid networks; verify local deadlines directly.",
+        url: "https://www.lawhelp.org/",
+        details: ["Rules and forms differ from state to state, so pick your state first.", "Confirm current filing rules and deadlines with a local court or legal aid program."]
+      }
+    ];
 
     let vaults = [];
     let currentVault = "";
@@ -744,13 +1004,14 @@
     let checks = [];
     let lang = "en";
     let installEvent = null;
-    let aidList = [];
-    let policyList = [];
+    let aidList = [...STARTER_AID];
+    let policyList = [...STARTER_POLICIES];
+    const expandedCards = new Set();
 
     const COPY = {
       en: {
-        subtitle: "Your documents. Your rights. Your resources.",
-        notice: "<strong>Information only — not legal advice.</strong> Laws and procedures vary by jurisdiction. SafeHarbor stores vault notes and files locally on your device using PBKDF2 (600,000 iterations) + AES-GCM 256-bit encryption and never uploads them to a server.",
+        subtitle: "Your documents. Your rights. Your resources. • Created by Stuthi Uppalapati",
+        notice: "<strong>Information only — not legal advice.</strong> Laws and procedures vary by jurisdiction. SafeHarbor, created by Stuthi Uppalapati, stores vault notes and files locally on your device using PBKDF2 (600,000 iterations) + AES-GCM 256-bit encryption and never uploads them to a server.",
         navVault: "Vaults & Docs",
         navAid: "Legal Aid",
         navState: "By State",
@@ -783,11 +1044,11 @@
         checkHeading: "Emergency & Appointment Document Checklist",
         secHeading: "Privacy, Security & Storage Transparency",
         aboutHeading: "About SafeHarbor",
-        foot: "SafeHarbor — Your documents. Your rights. Your resources."
+        foot: "SafeHarbor — Created by Stuthi Uppalapati • Your documents. Your rights. Your resources."
       },
       es: {
-        subtitle: "Tus documentos. Tus derechos. Tus recursos.",
-        notice: "<strong>Solo informacion — no es asesoria legal.</strong> Las leyes varian segun la jurisdiccion. SafeHarbor guarda notas y archivos localmente en tu dispositivo con PBKDF2 (600,000 iteraciones) y AES-GCM 256-bit.",
+        subtitle: "Tus documentos. Tus derechos. Tus recursos. • Creado por Stuthi Uppalapati",
+        notice: "<strong>Solo informacion — no es asesoria legal.</strong> SafeHarbor, creado por Stuthi Uppalapati, guarda notas y archivos localmente en tu dispositivo con PBKDF2 (600,000 iteraciones) y AES-GCM 256-bit.",
         navVault: "Bovedas y Docs",
         navAid: "Ayuda Legal",
         navState: "Por Estado",
@@ -820,11 +1081,11 @@
         checkHeading: "Lista de Documentos para Emergencias y Citas",
         secHeading: "Privacidad, Seguridad y Transparencia de Almacenamiento",
         aboutHeading: "Acerca de SafeHarbor",
-        foot: "SafeHarbor — Tus documentos. Tus derechos. Tus recursos."
+        foot: "SafeHarbor — Creado por Stuthi Uppalapati • Tus documentos. Tus derechos. Tus recursos."
       },
       hi: {
-        subtitle: "आपके दस्तावेज़। आपके अधिकार। आपके संसाधन।",
-        notice: "<strong>केवल जानकारी — कानूनी सलाह नहीं।</strong> नियम क्षेत्र के अनुसार बदलते हैं। SafeHarbor नोट्स और फ़ाइलों को PBKDF2 (600,000 iterations) और AES-GCM 256-bit एन्क्रिप्शन के साथ आपके डिवाइस में स्थानीय रूप से सहेजता है।",
+        subtitle: "आपके दस्तावेज़। आपके अधिकार। आपके संसाधन। • निर्माता: Stuthi Uppalapati",
+        notice: "<strong>केवल जानकारी — कानूनी सलाह नहीं।</strong> Stuthi Uppalapati द्वारा निर्मित SafeHarbor नोट्स और फ़ाइलों को PBKDF2 (600,000 iterations) और AES-GCM 256-bit एन्क्रिप्शन के साथ आपके डिवाइस में स्थानीय रूप से सहेजता है।",
         navVault: "वॉल्ट और दस्तावेज़",
         navAid: "कानूनी सहायता",
         navState: "राज्य अनुसार",
@@ -857,11 +1118,11 @@
         checkHeading: "आपातकालीन और अपॉइंटमेंट दस्तावेज़ चेकलिस्ट",
         secHeading: "गोपनीयता, सुरक्षा और भंडारण पारदर्शिता",
         aboutHeading: "SafeHarbor के बारे में",
-        foot: "SafeHarbor — आपके दस्तावेज़। आपके अधिकार। आपके संसाधन।"
+        foot: "SafeHarbor — Stuthi Uppalapati द्वारा निर्मित • आपके दस्तावेज़। आपके अधिकार। आपके संसाधन।"
       },
       te: {
-        subtitle: "మీ పత్రాలు. మీ హక్కులు. మీ వనరులు.",
-        notice: "<strong>సమాచారం మాత్రమే — న్యాయ సలహా కాదు.</strong> నియమాలు ప్రాంతాన్ని బట్టి మారుతాయి. SafeHarbor మీ పరికరంలోనే PBKDF2 (600,000 iterations) మరియు AES-GCM 256-bit ఎన్‌క్రిప్షన్‌తో నోట్స్, ఫైళ్లను భద్రపరుస్తుంది.",
+        subtitle: "మీ పత్రాలు. మీ హక్కులు. మీ వనరులు. • రూపొందించినవారు: Stuthi Uppalapati",
+        notice: "<strong>సమాచారం మాత్రమే — న్యాయ సలహా కాదు.</strong> Stuthi Uppalapati రూపొందించిన SafeHarbor మీ పరికరంలోనే PBKDF2 (600,000 iterations) మరియు AES-GCM 256-bit ఎన్‌క్రిప్షన్‌తో నోట్స్, ఫైళ్లను భద్రపరుస్తుంది.",
         navVault: "వాల్ట్ & పత్రాలు",
         navAid: "న్యాయ సహాయం",
         navState: "రాష్ట్రం వారీగా",
@@ -894,11 +1155,11 @@
         checkHeading: "అత్యవసర & అపాయింట్‌మెంట్ పత్రాల చెక్‌లిస్ట్",
         secHeading: "గోప్యత, భద్రత & నిల్వ పారదర్శకత",
         aboutHeading: "SafeHarbor గురించి",
-        foot: "SafeHarbor — మీ పత్రాలు. మీ హక్కులు. మీ వనరులు."
+        foot: "SafeHarbor — Stuthi Uppalapati రూపొందించినది • మీ పత్రాలు. మీ హక్కులు. మీ వనరులు."
       },
       ru: {
-        subtitle: "Ваши документы. Ваши права. Ваши ресурсы.",
-        notice: "<strong>Только справочная информация — не юридическая консультация.</strong> Нормы зависят от юрисдикции. SafeHarbor хранит заметки и файлы локально на устройстве с шифрованием PBKDF2 (600 000 итераций) и AES-GCM 256-bit.",
+        subtitle: "Ваши документы. Ваши права. Ваши ресурсы. • Создано: Stuthi Uppalapati",
+        notice: "<strong>Только справочная информация — не юридическая консультация.</strong> SafeHarbor (автор: Stuthi Uppalapati) хранит заметки и файлы локально с шифрованием PBKDF2 (600 000 итераций) и AES-GCM 256-bit.",
         navVault: "Хранилища и файлы",
         navAid: "Юрпомощь",
         navState: "По штатам",
@@ -931,11 +1192,11 @@
         checkHeading: "Чек-лист документов для встреч и экстренных случаев",
         secHeading: "Приватность, безопасность и хранение данных",
         aboutHeading: "О SafeHarbor",
-        foot: "SafeHarbor — Ваши документы. Ваши права. Ваши ресурсы."
+        foot: "SafeHarbor — Создано Stuthi Uppalapati • Ваши документы. Ваши права. Ваши ресурсы."
       },
       zh: {
-        subtitle: "您的文件、您的权利、您的资源。",
-        notice: "<strong>仅供参考 — 不构成法律意见。</strong> 法律与程序因司法管辖区而异。SafeHarbor 使用 PBKDF2（600,000 次迭代）与 AES-GCM 256 位加密在本地设备存储笔记和文件。",
+        subtitle: "您的文件、您的权利、您的资源。• 创建者：Stuthi Uppalapati",
+        notice: "<strong>仅供参考 — 不构成法律意见。</strong> SafeHarbor 由 Stuthi Uppalapati 创建，使用 PBKDF2（600,000 次迭代）与 AES-GCM 256 位加密在本地设备存储笔记和文件。",
         navVault: "加密库与文件",
         navAid: "法律援助",
         navState: "按州查看",
@@ -968,11 +1229,11 @@
         checkHeading: "应急与预约文件清单",
         secHeading: "隐私、安全与存储说明",
         aboutHeading: "关于 SafeHarbor",
-        foot: "SafeHarbor — 您的文件、您的权利、您的资源。"
+        foot: "SafeHarbor — 由 Stuthi Uppalapati 创建 • 您的文件、您的权利、您的资源。"
       },
       fr: {
-        subtitle: "Vos documents. Vos droits. Vos ressources.",
-        notice: "<strong>Information uniquement — pas un conseil juridique.</strong> Les regles varient selon la juridiction. SafeHarbor stocke notes et fichiers localement avec PBKDF2 (600 000 iterations) et chiffrement AES-GCM 256 bits.",
+        subtitle: "Vos documents. Vos droits. Vos ressources. • Cree par Stuthi Uppalapati",
+        notice: "<strong>Information uniquement — pas un conseil juridique.</strong> SafeHarbor, cree par Stuthi Uppalapati, stocke notes et fichiers localement avec PBKDF2 (600 000 iterations) et chiffrement AES-GCM 256 bits.",
         navVault: "Coffres et docs",
         navAid: "Aide juridique",
         navState: "Par Etat",
@@ -1005,7 +1266,7 @@
         checkHeading: "Liste de documents pour urgences et rendez-vous",
         secHeading: "Confidentialite, securite et stockage",
         aboutHeading: "A propos de SafeHarbor",
-        foot: "SafeHarbor — Vos documents. Vos droits. Vos ressources."
+        foot: "SafeHarbor — Cree par Stuthi Uppalapati • Vos documents. Vos droits. Vos ressources."
       }
     };
 
@@ -1023,6 +1284,26 @@
       const trimmed = rawUrl.trim();
       return /^https?:\/\//i.test(trimmed) ? trimmed : "";
     }
+
+    function toggleDetail(id) {
+      const box = document.getElementById(id);
+      const tag = document.getElementById("tag-" + id);
+      if (!box) return;
+      const isOpen = !box.classList.contains("hidden");
+      if (isOpen) {
+        box.classList.add("hidden");
+        expandedCards.delete(id);
+        if (tag) tag.textContent = "More Info";
+      } else {
+        box.classList.remove("hidden");
+        expandedCards.add(id);
+        if (tag) tag.textContent = "Less Info";
+      }
+    }
+
+    document.querySelectorAll("[data-toggle-detail]").forEach((el) => {
+      el.addEventListener("click", () => toggleDetail(el.dataset.toggleDetail));
+    });
 
     function refreshNetworkStatus() {
       document.getElementById("netStatus").textContent = navigator.onLine ? "Online" : "Offline";
@@ -1103,22 +1384,48 @@
       });
     });
 
+    function initStatePicker() {
+      const picker = document.getElementById("statePicker");
+      picker.innerHTML = ALL_STATES.map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join("");
+      picker.value = "Nationwide";
+    }
+
     function drawStateGuide() {
       const selected = document.getElementById("statePicker").value;
-      const guide = STATE_GUIDES[selected] || STATE_GUIDES.Nationwide;
+      const st = ALL_STATES.find((s) => s.name === selected) || ALL_STATES[0];
+      const portalUrl = safeUrl(st.portal);
+      const courtUrl = safeUrl(st.courtPortal);
       const out = document.getElementById("stateOutput");
+      const detailId = "st-detail";
+      const isOpen = expandedCards.has(detailId);
+      const tipsHtml = (st.tips || []).map((tip) => `<li>${escapeHtml(tip)}</li>`).join("");
+
       out.innerHTML = `
         <div class="entry">
-          <span class="pill">${escapeHtml(selected)}</span>
-          <p style="margin:0.35rem 0 0.7rem;">${escapeHtml(guide.summary)}</p>
-          ${guide.topics.map((t) => `
-            <div style="margin-bottom:0.55rem;">
-              <span class="pill">${escapeHtml(t.tag)}</span>
-              <span>${escapeHtml(t.text)}</span>
+          <div class="entry-head" id="st-toggle">
+            <div>
+              <span class="pill">${escapeHtml(st.name)}</span>
+              <h3>${escapeHtml(st.name)} Legal Aid &amp; Court Guide</h3>
+              <p style="margin:0.25rem 0 0;">${escapeHtml(st.summary)}</p>
             </div>
-          `).join("")}
+            <span class="expand-tag" id="tag-${detailId}">${isOpen ? "Less Info" : "More Info"}</span>
+          </div>
+          <div style="margin-top:0.65rem;">
+            <span class="pill">Legal Aid Portal</span>
+            ${portalUrl ? `<a href="${escapeHtml(portalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(st.portalLabel)}</a>` : ""}
+          </div>
+          <div style="margin-top:0.35rem;">
+            <span class="pill">Court Self-Help</span>
+            ${courtUrl ? `<a href="${escapeHtml(courtUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(st.courtLabel)}</a>` : ""}
+          </div>
+          <div class="details-box ${isOpen ? "" : "hidden"}" id="${detailId}">
+            <ul>${tipsHtml}</ul>
+            <p class="muted" style="margin:0;">Always check local county or municipal court rules, filing fees, and deadlines for your specific case.</p>
+          </div>
         </div>
       `;
+
+      document.getElementById("st-toggle").addEventListener("click", () => toggleDetail(detailId));
     }
     document.getElementById("statePicker").addEventListener("change", drawStateGuide);
 
@@ -1586,18 +1893,34 @@
         return;
       }
 
-      out.innerHTML = rows.map((item) => {
+      out.innerHTML = rows.map((item, i) => {
         const topics = item.topics || item.services || [];
         const url = safeUrl(item.website);
+        const detailId = "aid-" + i;
+        const isOpen = expandedCards.has(detailId);
+        const notesHtml = (item.notes || []).map((n) => `<li>${escapeHtml(n)}</li>`).join("");
+
         return `
           <div class="entry">
-            <h3 style="margin:0 0 0.25rem; font-size:1rem;">${escapeHtml(item.name)}</h3>
-            <p class="muted" style="margin:0 0 0.45rem;">${escapeHtml(item.location || item.state || "Nationwide")} — Phone: ${escapeHtml(item.phone || "See website")}${item.lastVerified ? ` — Last verified: ${escapeHtml(item.lastVerified)}` : ""}</p>
-            <div>${topics.map((t) => `<span class="pill">${escapeHtml(t)}</span>`).join("")}</div>
-            ${url ? `<p style="margin:0.55rem 0 0;"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Official website</a></p>` : ""}
+            <div class="entry-head" data-toggle-detail="${detailId}">
+              <div>
+                <h3>${escapeHtml(item.name)}</h3>
+                <p class="muted" style="margin:0 0 0.45rem;">${escapeHtml(item.location || item.state || "Nationwide")} — Phone: ${escapeHtml(item.phone || "See website")}${item.lastVerified ? ` — Last verified: ${escapeHtml(item.lastVerified)}` : ""}</p>
+                <div>${topics.map((t) => `<span class="pill">${escapeHtml(t)}</span>`).join("")}</div>
+              </div>
+              <span class="expand-tag" id="tag-${detailId}">${isOpen ? "Less Info" : "More Info"}</span>
+            </div>
+            <div class="details-box ${isOpen ? "" : "hidden"}" id="${detailId}">
+              ${notesHtml ? `<ul>${notesHtml}</ul>` : ""}
+              ${url ? `<p style="margin:0.35rem 0 0;"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Official website</a></p>` : ""}
+            </div>
           </div>
         `;
       }).join("");
+
+      out.querySelectorAll("[data-toggle-detail]").forEach((el) => {
+        el.addEventListener("click", () => toggleDetail(el.dataset.toggleDetail));
+      });
     }
 
     function drawPolicies() {
@@ -1617,20 +1940,36 @@
         return;
       }
 
-      out.innerHTML = rows.map((item) => {
+      out.innerHTML = rows.map((item, i) => {
         const url = safeUrl(item.url);
+        const detailId = "pol-" + i;
+        const isOpen = expandedCards.has(detailId);
+        const extraBullets = (item.details || []).map((d) => `<li>${escapeHtml(d)}</li>`).join("");
+
         return `
           <div class="entry">
-            <span class="pill">${escapeHtml(item.status || item.category || "Update")}</span>
-            <span class="muted">${escapeHtml(item.date || "")}${item.sourceName ? ` — ${escapeHtml(item.sourceName)}` : ""}</span>
-            <h3 style="margin:0.35rem 0 0.25rem; font-size:1rem;">${escapeHtml(item.title)}</h3>
-            <p style="margin:0 0 0.4rem;">${escapeHtml(item.summary || "")}</p>
-            ${item.whoAffected ? `<p class="muted" style="margin:0 0 0.25rem;"><strong>Who could be affected:</strong> ${escapeHtml(item.whoAffected)}</p>` : ""}
-            ${item.effectiveInfo ? `<p class="muted" style="margin:0 0 0.4rem;"><strong>Status &amp; timing:</strong> ${escapeHtml(item.effectiveInfo)}</p>` : ""}
-            ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Official source</a>` : ""}
+            <div class="entry-head" data-toggle-detail="${detailId}">
+              <div>
+                <span class="pill">${escapeHtml(item.status || item.category || "Update")}</span>
+                <span class="muted">${escapeHtml(item.date || "")}${item.sourceName ? ` — ${escapeHtml(item.sourceName)}` : ""}</span>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p style="margin:0;">${escapeHtml(item.summary || "")}</p>
+              </div>
+              <span class="expand-tag" id="tag-${detailId}">${isOpen ? "Less Info" : "More Info"}</span>
+            </div>
+            <div class="details-box ${isOpen ? "" : "hidden"}" id="${detailId}">
+              ${item.whoAffected ? `<p class="muted" style="margin:0 0 0.25rem;"><strong>Who could be affected:</strong> ${escapeHtml(item.whoAffected)}</p>` : ""}
+              ${item.effectiveInfo ? `<p class="muted" style="margin:0 0 0.35rem;"><strong>Status &amp; timing:</strong> ${escapeHtml(item.effectiveInfo)}</p>` : ""}
+              ${extraBullets ? `<ul>${extraBullets}</ul>` : ""}
+              ${url ? `<p style="margin:0.35rem 0 0;"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Official source</a></p>` : ""}
+            </div>
           </div>
         `;
       }).join("");
+
+      out.querySelectorAll("[data-toggle-detail]").forEach((el) => {
+        el.addEventListener("click", () => toggleDetail(el.dataset.toggleDetail));
+      });
     }
 
     function preserveSelect(selectEl, values, defaultLabel) {
@@ -1640,38 +1979,53 @@
       if (prev && values.includes(prev)) selectEl.value = prev;
     }
 
+    function populateFilterDropdowns() {
+      const states = [...new Set(aidList.map((i) => i.state || i.location).filter(Boolean))];
+      preserveSelect(document.getElementById("aidState"), states, "All States / Regions");
+
+      const topics = [...new Set(aidList.flatMap((i) => i.topics || i.services || []).filter(Boolean))];
+      preserveSelect(document.getElementById("aidTopic"), topics, "All Legal Topics");
+
+      const statuses = [...new Set(policyList.map((i) => i.status || i.category).filter(Boolean))];
+      preserveSelect(document.getElementById("policyStatus"), statuses, "All Statuses");
+    }
+
     async function loadFeeds() {
       const stamp = "?v=" + Date.now();
+      let loadedAny = false;
+
       try {
         const res = await fetch("./legalaid.json" + stamp);
-        const data = await res.json();
-        aidList = Array.isArray(data.items) ? data.items : [];
-        document.getElementById("aidMeta").textContent = "Directory updated: " + (data.lastUpdated || "N/A");
-
-        const states = [...new Set(aidList.map((i) => i.state || i.location).filter(Boolean))];
-        preserveSelect(document.getElementById("aidState"), states, "All States / Regions");
-
-        const topics = [...new Set(aidList.flatMap((i) => i.topics || i.services || []).filter(Boolean))];
-        preserveSelect(document.getElementById("aidTopic"), topics, "All Legal Topics");
-
-        drawAid();
-      } catch {
-        document.getElementById("aidOutput").innerHTML = "<p class='muted'>Could not load legalaid.json.</p>";
-      }
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.items) && data.items.length) {
+            aidList = data.items;
+            loadedAny = true;
+          }
+          document.getElementById("aidMeta").textContent = "Directory updated: " + (data.lastUpdated || "Built-in starter list") + " • Tap cards for more info.";
+        }
+      } catch {}
 
       try {
         const res = await fetch("./policies.json" + stamp);
-        const data = await res.json();
-        policyList = Array.isArray(data.items) ? data.items : [];
-        document.getElementById("policyMeta").textContent = "Policy tracker updated: " + (data.lastUpdated || "N/A");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.items) && data.items.length) {
+            policyList = data.items;
+            loadedAny = true;
+          }
+          document.getElementById("policyMeta").textContent = "Policy tracker updated: " + (data.lastUpdated || "Built-in starter list") + " • Tap cards for more info.";
+        }
+      } catch {}
 
-        const statuses = [...new Set(policyList.map((i) => i.status || i.category).filter(Boolean))];
-        preserveSelect(document.getElementById("policyStatus"), statuses, "All Statuses");
-
-        drawPolicies();
-      } catch {
-        document.getElementById("policyOutput").innerHTML = "<p class='muted'>Could not load policies.json.</p>";
+      if (!loadedAny) {
+        document.getElementById("aidMeta").textContent = "Built-in starter directory active • Tap any card to expand details.";
+        document.getElementById("policyMeta").textContent = "Built-in policy & official guidance active • Tap any card to expand details.";
       }
+
+      populateFilterDropdowns();
+      drawAid();
+      drawPolicies();
     }
 
     document.getElementById("aidSearch").addEventListener("input", drawAid);
@@ -1687,6 +2041,7 @@
 
     initVaults();
     initChecks();
+    initStatePicker();
     drawStateGuide();
     loadFeeds();
   </script>
